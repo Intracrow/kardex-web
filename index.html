@@ -11,7 +11,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
 
     <!-- Tailwind CSS -->
-    <script type="text/javascript" src="https://me.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=kEEV29LLEEZfyBt2VlXvoP3j1GaI7RZMGeObdpQHbmdHn6BBb4B0vJ5W1JZdhZzBTEyEGc4BbnlezOtBUPYsF8tVuOPLrky1U1Bc4w9kNBhHx-9AAfQ4Qp7ImHLPE_v8vg6Mh5i2Yf7BMsbiCZVaC0AGKpr4n1vMigq1GQE1rVqIdivpMcOB5Aw4pEpKwXGXsrQisTkHkNiHBlGbY9QdEONpUPJ0F_rhlLmqdF4b1-wanxMi9kIS9YGmISM-VPom8gv1r6eYSSLYJXjgJZYZnZnTZe21kIvbHf_iOYKtze46pW3yEKSAdcXZgx762vgu" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://me.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jb250cmlidXRpb24udXNlcmNvbnRlbnQuZ29vZ2xlLmNvbS9kb3dubG9hZD9jPUNneGlZWEprWDNOMGIzSmhaMlVTVUJJTmNtVnpjRzl1YzJWZlpHRjBZUm9fQ2pBNE56YzNOREl3TlRRd05ERTRZelk1TURBd05qWXhabU5rTXpVM056TTVPVEEyTW1JNVlUUmhZamN5WmpJNU9UY1NDeElIRU9QSng2akRBaGdCJmZpbGVuYW1lPWluZGV4Lmh0bWwmb3BpPTEwMzEzNTA1MA"/><script src="https://cdn.tailwindcss.com"></script>
+    <script type="text/javascript" src="https://me.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=bLdg8shqaEwztZV1_Hy-oytPUtiKhUq2kMXWZpBA8asOZ-blEMXITNUxKFnOYKcM1QoHT5zDuQ7SO9wH2O4DV98xp9Uwb_cHtnXU6m_j8Zr-R-zDOCcxKPnahnXxbENxBDmyv2e2A2Hdavyld52sw7Ewn3znLmxAQ0HaDZAoPm4u3wN_4aB32YctnPTmldn7LHwdZfdA7GaNkrxwdMdo2Unc9oObUbXD6bcnuBALNT5DqYI5XCSuHj0uUbKGQC-xrc63Oda6H3LWzybj2H2Ve8nVLIooO3JtRa-LjY5EnXGFfAFeGAL1Fh-NLKGEPlFO" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://me.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jb250cmlidXRpb24udXNlcmNvbnRlbnQuZ29vZ2xlLmNvbS9kb3dubG9hZD9jPUNneGlZWEprWDNOMGIzSmhaMlVTVUJJTmNtVnpjRzl1YzJWZlpHRjBZUm9fQ2pBeE9HUTJZemRoTVROaE9ETmlaR1V3TURBd05qWXhabVF6TkdGaU9ETTFNakEyTW1KaE16QXpOR1V3WkRKbFlqVVNDeElIRU9QSng2akRBaGdCJmZpbGVuYW1lPWluZGV4Lmh0bWwmb3BpPTEwMzEzNTA1MA"/><script src="https://cdn.tailwindcss.com"></script>
 
     <!-- Paleta de colores -->
     <script>
@@ -608,6 +608,11 @@
                     <input type="password" id="owner-password-input" required class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:ring-2 focus:ring-madera-media focus:border-transparent" placeholder="Ingrese la contraseña">
                     <p id="owner-login-error" class="text-xs text-red-600 mt-1 hidden">Contraseña incorrecta.</p>
                 </div>
+                <div>
+                    <label for="owner-github-token-input" class="block text-sm font-medium text-gray-700 mb-1">Token de GitHub (para guardar cambios para todos)</label>
+                    <input type="password" id="owner-github-token-input" class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:ring-2 focus:ring-madera-media focus:border-transparent" placeholder="github_pat_... (se guarda en este navegador)">
+                    <p class="text-[11px] text-gray-500 mt-1">Si ya lo ingresaste antes en esta PC, puedes dejarlo vacío.</p>
+                </div>
                 <button type="submit" class="w-full py-2.5 px-4 rounded-lg bg-madera-oscura hover:bg-madera-media text-white font-medium text-sm transition">
                     Entrar al Modo Edición
                 </button>
@@ -642,8 +647,14 @@
         const GOOGLE_SHEETS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbyXnU159AFyS_hp04EASDnB8-zYULd2Wc05cyEa1ScGLmicjtParwkR-Y52aQwscUKC/exec";
         const OWNER_PASSWORD = "kardex2026";
 
+        const GITHUB_OWNER = "Intracrow";
+        const GITHUB_REPO = "kardex-web";
+        const GITHUB_BRANCH = "main";
+        const GITHUB_CATALOG_PATH = "catalogo.json";
+
         const STORAGE_KEY_STATE = "kardex_catalog_v2";
         const STORAGE_KEY_SESSION = "kardex_owner_logged_in";
+        const STORAGE_KEY_GH_TOKEN = "kardex_github_pat";
 
         const DEFAULT_WOODS = [
             { nombre: "Encino Natural", hex: "#D2B48C" },
@@ -785,15 +796,55 @@
             }
         }
 
-        /* ---------------- SINCRONIZACIÓN CON GOOGLE SHEETS (PARA TODOS) ---------------- */
+        /* ---------------- SINCRONIZACIÓN CON GITHUB (catalogo.json PARA TODOS) ---------------- */
+        function utf8ToBase64(str) {
+            const bytes = new TextEncoder().encode(str);
+            let bin = "";
+            for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+            return btoa(bin);
+        }
+
+        async function uploadDataUrlImageToGitHub(dataUrl, token) {
+            if (!dataUrl || !dataUrl.startsWith("data:image/")) return dataUrl;
+            const match = dataUrl.match(/^data:image\/(png|jpeg|jpg|webp);base64,(.+)$/i);
+            if (!match) return dataUrl;
+            const ext = match[1].toLowerCase() === "jpeg" ? "jpg" : match[1].toLowerCase();
+            const base64Content = match[2];
+            const fileName = `img/mueble_${Date.now()}_${Math.random().toString(36).slice(2, 7)}.${ext}`;
+            const apiUrl = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${fileName}`;
+
+            const res = await fetch(apiUrl, {
+                method: "PUT",
+                headers: {
+                    "Authorization": `Bearer ${token}`,
+                    "Accept": "application/vnd.github+json",
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    message: `Subir imagen ${fileName}`,
+                    content: base64Content,
+                    branch: GITHUB_BRANCH
+                })
+            });
+
+            if (!res.ok) {
+                const errData = await res.json().catch(() => ({}));
+                throw new Error(errData.message || `Error al subir imagen (${res.status})`);
+            }
+
+            return `https://raw.githubusercontent.com/${GITHUB_OWNER}/${GITHUB_REPO}/${GITHUB_BRANCH}/${fileName}`;
+        }
+
         async function loadCatalogFromCloud() {
             const indicator = document.getElementById("catalog-loading-indicator");
             if (indicator) indicator.classList.remove("hidden");
             try {
-                const res = await fetch(GOOGLE_SHEETS_WEBAPP_URL + "?t=" + Date.now(), {
-                    method: "GET",
-                    cache: "no-store"
-                });
+                // Lee primero desde raw.githubusercontent.com para evitar retraso de caché de GitHub Pages
+                const rawUrl = `https://raw.githubusercontent.com/${GITHUB_OWNER}/${GITHUB_REPO}/${GITHUB_BRANCH}/${GITHUB_CATALOG_PATH}?t=${Date.now()}`;
+                let res = await fetch(rawUrl, { cache: "no-store" });
+                if (!res.ok) {
+                    res = await fetch("./" + GITHUB_CATALOG_PATH + "?t=" + Date.now(), { cache: "no-store" });
+                }
                 const remote = await res.json();
                 if (remote && remote.catalog && Object.keys(remote.catalog).length > 0) {
                     state = {
@@ -805,37 +856,95 @@
                     renderCatalogAndQuoteSelects();
                 }
             } catch (err) {
-                // Si aún no se ha publicado nada en la nube o no hay red, mantiene el respaldo local/inicial
+                // Si catalogo.json aún está vacío ({}) o no hay red, mantiene el respaldo local/inicial
             } finally {
                 if (indicator) indicator.classList.add("hidden");
             }
         }
 
         async function publishCatalogToCloud() {
+            let token = localStorage.getItem(STORAGE_KEY_GH_TOKEN) || "";
+            if (!token) {
+                token = (prompt("Pega tu Token de GitHub (github_pat_...) con permiso Contents: Read and write:") || "").trim();
+                if (!token) return;
+                localStorage.setItem(STORAGE_KEY_GH_TOKEN, token);
+            }
+
             const btn = document.getElementById("btn-publish-all");
             const originalHtml = btn.innerHTML;
             btn.disabled = true;
-            btn.textContent = "Guardando para todos...";
+            btn.textContent = "Guardando en GitHub...";
 
             try {
-                await fetch(GOOGLE_SHEETS_WEBAPP_URL, {
-                    method: "POST",
-                    mode: "no-cors",
-                    headers: { "Content-Type": "text/plain;charset=utf-8" },
-                    body: JSON.stringify({
-                        action: "saveCatalog",
-                        password: OWNER_PASSWORD,
-                        state: state
-                    })
+                // Convertir imágenes locales subidas (data:image/...) en archivos reales dentro de /img/ en GitHub
+                for (const cat of Object.values(state.catalog)) {
+                    if (cat.coverImage && cat.coverImage.startsWith("data:image/")) {
+                        cat.coverImage = await uploadDataUrlImageToGitHub(cat.coverImage, token);
+                    }
+                    if (Array.isArray(cat.items)) {
+                        for (const item of cat.items) {
+                            if (Array.isArray(item.variantes)) {
+                                for (const v of item.variantes) {
+                                    if (v.imagen && v.imagen.startsWith("data:image/")) {
+                                        v.imagen = await uploadDataUrlImageToGitHub(v.imagen, token);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+
+                const apiUrl = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${GITHUB_CATALOG_PATH}`;
+                let currentSha = undefined;
+
+                const getRes = await fetch(`${apiUrl}?ref=${GITHUB_BRANCH}&t=${Date.now()}`, {
+                    headers: {
+                        "Authorization": `Bearer ${token}`,
+                        "Accept": "application/vnd.github+json"
+                    }
                 });
 
+                if (getRes.ok) {
+                    const fileInfo = await getRes.json();
+                    currentSha = fileInfo.sha;
+                } else if (getRes.status === 401 || getRes.status === 403) {
+                    localStorage.removeItem(STORAGE_KEY_GH_TOKEN);
+                    throw new Error("Token de GitHub inválido o sin permisos de escritura en Contents. Vuelve a pulsar Guardar para ingresar uno válido.");
+                }
+
+                const putBody = {
+                    message: "Actualizar catalogo.json desde panel de dueños",
+                    content: utf8ToBase64(JSON.stringify(state, null, 2)),
+                    branch: GITHUB_BRANCH
+                };
+                if (currentSha) putBody.sha = currentSha;
+
+                const putRes = await fetch(apiUrl, {
+                    method: "PUT",
+                    headers: {
+                        "Authorization": `Bearer ${token}`,
+                        "Accept": "application/vnd.github+json",
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(putBody)
+                });
+
+                if (!putRes.ok) {
+                    const errJson = await putRes.json().catch(() => ({}));
+                    if (putRes.status === 401 || putRes.status === 403) {
+                        localStorage.removeItem(STORAGE_KEY_GH_TOKEN);
+                    }
+                    throw new Error(errJson.message || `Error al guardar en GitHub (${putRes.status})`);
+                }
+
                 markUnsavedChanges(false);
+                renderCatalogAndQuoteSelects();
                 showConfirmationModal(
-                    "Cambios Publicados",
-                    "El catálogo actualizado ya se guardó en la nube. Todos los clientes que entren a la página desde cualquier dispositivo verán los nuevos muebles y variantes."
+                    "Cambios Guardados en GitHub",
+                    "El archivo catalogo.json ya se actualizó en tu repositorio. Cualquier cliente que abra la página desde otra computadora o celular verá los nuevos cambios."
                 );
             } catch (err) {
-                alert("Error de conexión al intentar publicar. Verifica tu internet e intenta nuevamente.");
+                alert("No se pudo guardar en GitHub: " + (err.message || err));
             } finally {
                 btn.disabled = false;
                 btn.innerHTML = originalHtml;
@@ -1506,6 +1615,10 @@
             loginForm.addEventListener("submit", (e) => {
                 e.preventDefault();
                 if (passInput.value === OWNER_PASSWORD) {
+                    const tokenInput = document.getElementById("owner-github-token-input");
+                    if (tokenInput && tokenInput.value.trim()) {
+                        localStorage.setItem(STORAGE_KEY_GH_TOKEN, tokenInput.value.trim());
+                    }
                     isOwner = true;
                     sessionStorage.setItem(STORAGE_KEY_SESSION, "1");
                     closeLogin();
@@ -1763,4 +1876,5 @@
     </script>
 </body>
 </html>
+
 
