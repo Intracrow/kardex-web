@@ -102,14 +102,18 @@
     </nav>
 
     <!-- Barra Flotante de Herramientas de Dueño (Solo visible al iniciar sesión) -->
-    <div id="owner-toolbar" class="hidden fixed top-20 left-0 right-0 z-30 bg-madera-texto text-white shadow-lg border-b border-madera-media/40">
+    <div id="owner-toolbar" class="hidden fixed top-20 left-0 right-0 z-30 bg-madera-texto text-white shadow-xl border-b border-madera-media/40">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2">
-                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                <span class="text-xs font-semibold tracking-wide uppercase text-madera-clara">Modo Edición Dueños</span>
-                <span class="hidden sm:inline text-xs text-gray-300">| Entra a cualquier categoría para agregar o editar muebles</span>
+                <span id="unsaved-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="text-xs font-semibold tracking-wide uppercase text-madera-clara">Modo Dueños</span>
+                <span id="sync-status-text" class="text-xs text-gray-300 hidden sm:inline">| Catálogo sincronizado</span>
             </div>
             <div class="flex flex-wrap items-center gap-2">
+                <button type="button" id="btn-publish-all" onclick="publishCatalogToCloud()" class="px-3.5 py-1.5 text-xs font-bold rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white shadow transition flex items-center gap-1.5">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                    Guardar Cambios para Todos
+                </button>
                 <button type="button" onclick="openMaterialsModal()" class="px-3 py-1.5 text-xs font-medium rounded-lg bg-madera-media hover:bg-[#a88258] text-white transition">
                     Maderas y Telas
                 </button>
@@ -160,6 +164,7 @@
             <div class="text-center mb-16">
                 <h2 class="text-3xl md:text-4xl font-serif font-bold text-madera-oscura mb-4">Nuestro Portafolio</h2>
                 <p class="text-gray-600 max-w-2xl mx-auto">Haz clic en cualquier categoría para explorar los modelos disponibles y ver sus combinaciones de madera y tela.</p>
+                <p id="catalog-loading-indicator" class="text-xs text-madera-media font-medium mt-2 hidden">Actualizando catálogo...</p>
             </div>
 
             <div id="catalog-categories-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8"></div>
@@ -258,7 +263,7 @@
         </div>
     </div>
 
-    <!-- Modal Dueños A: Agregar / Editar Mueble y Variantes (Mismo estilo visual que la galería) -->
+    <!-- Modal Dueños A: Agregar / Editar Mueble y Variantes -->
     <div id="item-editor-modal" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 sm:p-6">
         <div class="absolute inset-0 bg-black/75 backdrop-blur-sm" onclick="closeItemEditorModal()"></div>
 
@@ -274,7 +279,6 @@
             </div>
 
             <form id="item-editor-form" class="p-6 overflow-y-auto custom-scrollbar space-y-6 flex-1 bg-gray-50">
-                <!-- Datos Generales del Mueble -->
                 <div class="bg-white p-5 rounded-xl border border-gray-200 space-y-4">
                     <h4 class="text-xs font-bold uppercase tracking-wider text-madera-oscura">1. Información General del Mueble</h4>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -289,7 +293,6 @@
                     </div>
                 </div>
 
-                <!-- Variantes (Imagen + Madera + Tela) -->
                 <div class="bg-white p-5 rounded-xl border border-gray-200 space-y-4">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <div>
@@ -314,7 +317,7 @@
                         Cancelar
                     </button>
                     <button type="submit" form="item-editor-form" class="px-6 py-2 rounded-lg bg-madera-oscura hover:bg-madera-media text-white text-sm font-medium shadow">
-                        Guardar Mueble
+                        Aplicar al Mueble
                     </button>
                 </div>
             </div>
@@ -353,7 +356,7 @@
                     </button>
                     <div class="flex gap-2 ml-auto">
                         <button type="button" onclick="closeCategoryEditorModal()" class="px-4 py-2 text-sm bg-gray-100 rounded-lg">Cancelar</button>
-                        <button type="submit" class="px-5 py-2 text-sm bg-madera-oscura text-white rounded-lg hover:bg-madera-media">Guardar</button>
+                        <button type="submit" class="px-5 py-2 text-sm bg-madera-oscura text-white rounded-lg hover:bg-madera-media">Aplicar</button>
                     </div>
                 </div>
             </form>
@@ -373,7 +376,6 @@
             </div>
 
             <div class="p-6 overflow-y-auto custom-scrollbar grid grid-cols-1 md:grid-cols-2 gap-6 bg-gray-50">
-                <!-- Maderas -->
                 <div class="bg-white p-5 rounded-xl border border-gray-200 space-y-4">
                     <h4 class="font-serif font-bold text-lg text-madera-oscura">Maderas</h4>
                     <form id="add-wood-form" class="flex gap-2">
@@ -384,7 +386,6 @@
                     <div id="woods-list" class="flex flex-wrap gap-2"></div>
                 </div>
 
-                <!-- Telas -->
                 <div class="bg-white p-5 rounded-xl border border-gray-200 space-y-4">
                     <h4 class="font-serif font-bold text-lg text-madera-oscura">Telas y Tapices</h4>
                     <form id="add-fabric-form" class="flex gap-2">
@@ -599,7 +600,7 @@
                 <button type="button" id="close-owner-login-btn" class="text-gray-400 hover:text-gray-700 text-xl leading-none">&times;</button>
             </div>
             <p class="text-xs text-gray-600 mb-4">
-                Inicie sesión para administrar categorías, muebles, maderas, telas y variantes directamente desde el catálogo.
+                Inicie sesión para administrar categorías, muebles, maderas, telas y publicar cambios para todos los clientes.
             </p>
             <form id="owner-login-form" class="space-y-4">
                 <div>
@@ -614,7 +615,7 @@
         </div>
     </div>
 
-    <!-- Modal de Confirmación de Cotización -->
+    <!-- Modal de Confirmación General -->
     <div id="custom-modal" class="fixed inset-0 z-[100] hidden items-center justify-center">
         <div class="absolute inset-0 bg-black bg-opacity-60 backdrop-blur-sm" id="modal-overlay"></div>
         <div class="relative bg-white rounded-2xl shadow-2xl p-8 max-w-sm w-full mx-4">
@@ -626,7 +627,7 @@
                 </div>
                 <h3 class="text-lg leading-6 font-medium text-madera-oscura font-serif mb-2" id="modal-title">Solicitud Registrada</h3>
                 <div class="mt-2">
-                    <p class="text-sm text-gray-500" id="modal-message">Su solicitud quedó registrada. La cotización formal, anticipo del 50% y pagos (3 a 4 meses en efectivo o transferencia bancaria directa) se realizan de manera presencial.</p>
+                    <p class="text-sm text-gray-500" id="modal-message"></p>
                 </div>
                 <div class="mt-6">
                     <button type="button" id="close-modal-btn" class="w-full inline-flex justify-center rounded-lg border border-transparent shadow-sm px-4 py-2 bg-madera-media text-base font-medium text-white hover:bg-madera-oscura transition-colors">
@@ -728,41 +729,116 @@
             }
         };
 
-        function loadState() {
-            const fallback = {
+        function getDefaultState() {
+            return {
                 woods: JSON.parse(JSON.stringify(DEFAULT_WOODS)),
                 fabrics: JSON.parse(JSON.stringify(DEFAULT_FABRICS)),
                 catalog: JSON.parse(JSON.stringify(DEFAULT_CATALOG))
             };
+        }
+
+        function loadLocalFallbackState() {
             try {
                 const raw = JSON.parse(localStorage.getItem(STORAGE_KEY_STATE));
                 if (raw && raw.catalog && Object.keys(raw.catalog).length > 0) {
                     return {
-                        woods: Array.isArray(raw.woods) && raw.woods.length ? raw.woods : fallback.woods,
-                        fabrics: Array.isArray(raw.fabrics) ? raw.fabrics : fallback.fabrics,
+                        woods: Array.isArray(raw.woods) && raw.woods.length ? raw.woods : getDefaultState().woods,
+                        fabrics: Array.isArray(raw.fabrics) ? raw.fabrics : getDefaultState().fabrics,
                         catalog: raw.catalog
                     };
                 }
             } catch (_) {}
-            return fallback;
+            return getDefaultState();
         }
 
-        let state = loadState();
+        let state = loadLocalFallbackState();
         let isOwner = sessionStorage.getItem(STORAGE_KEY_SESSION) === "1";
+        let hasUnsavedChanges = false;
 
         let currentCategoryKey = "";
         let currentItemIndex = 0;
         let currentVariantIndex = 0;
 
-        let editingCategoryKey = null; // null = nueva categoría
-        let editingItemIndex = null;   // null = nuevo mueble
+        let editingCategoryKey = null;
+        let editingItemIndex = null;
         let uploadedCatEditorDataUrl = "";
 
-        function saveState() {
+        function markUnsavedChanges(dirty = true) {
+            hasUnsavedChanges = dirty;
             try {
                 localStorage.setItem(STORAGE_KEY_STATE, JSON.stringify(state));
-            } catch (e) {
-                alert("El almacenamiento local del navegador está lleno por imágenes pesadas. Usa enlaces (URL) o borra muebles antiguos.");
+            } catch (_) {}
+
+            const dot = document.getElementById("unsaved-dot");
+            const txt = document.getElementById("sync-status-text");
+            const pubBtn = document.getElementById("btn-publish-all");
+            if (!dot || !txt || !pubBtn) return;
+
+            if (dirty) {
+                dot.className = "w-2.5 h-2.5 rounded-full bg-amber-400 animate-ping";
+                txt.textContent = "| Tienes cambios sin publicar para todos";
+                pubBtn.classList.add("ring-2", "ring-amber-300");
+            } else {
+                dot.className = "w-2.5 h-2.5 rounded-full bg-emerald-400";
+                txt.textContent = "| Catálogo publicado y visible para todos";
+                pubBtn.classList.remove("ring-2", "ring-amber-300");
+            }
+        }
+
+        /* ---------------- SINCRONIZACIÓN CON GOOGLE SHEETS (PARA TODOS) ---------------- */
+        async function loadCatalogFromCloud() {
+            const indicator = document.getElementById("catalog-loading-indicator");
+            if (indicator) indicator.classList.remove("hidden");
+            try {
+                const res = await fetch(GOOGLE_SHEETS_WEBAPP_URL + "?t=" + Date.now(), {
+                    method: "GET",
+                    cache: "no-store"
+                });
+                const remote = await res.json();
+                if (remote && remote.catalog && Object.keys(remote.catalog).length > 0) {
+                    state = {
+                        woods: Array.isArray(remote.woods) && remote.woods.length ? remote.woods : getDefaultState().woods,
+                        fabrics: Array.isArray(remote.fabrics) ? remote.fabrics : getDefaultState().fabrics,
+                        catalog: remote.catalog
+                    };
+                    localStorage.setItem(STORAGE_KEY_STATE, JSON.stringify(state));
+                    renderCatalogAndQuoteSelects();
+                }
+            } catch (err) {
+                // Si aún no se ha publicado nada en la nube o no hay red, mantiene el respaldo local/inicial
+            } finally {
+                if (indicator) indicator.classList.add("hidden");
+            }
+        }
+
+        async function publishCatalogToCloud() {
+            const btn = document.getElementById("btn-publish-all");
+            const originalHtml = btn.innerHTML;
+            btn.disabled = true;
+            btn.textContent = "Guardando para todos...";
+
+            try {
+                await fetch(GOOGLE_SHEETS_WEBAPP_URL, {
+                    method: "POST",
+                    mode: "no-cors",
+                    headers: { "Content-Type": "text/plain;charset=utf-8" },
+                    body: JSON.stringify({
+                        action: "saveCatalog",
+                        password: OWNER_PASSWORD,
+                        state: state
+                    })
+                });
+
+                markUnsavedChanges(false);
+                showConfirmationModal(
+                    "Cambios Publicados",
+                    "El catálogo actualizado ya se guardó en la nube. Todos los clientes que entren a la página desde cualquier dispositivo verán los nuevos muebles y variantes."
+                );
+            } catch (err) {
+                alert("Error de conexión al intentar publicar. Verifica tu internet e intenta nuevamente.");
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = originalHtml;
             }
         }
 
@@ -789,21 +865,21 @@
         function fileToCompressedDataUrl(file, callback) {
             if (!file) return callback("");
             const allowed = ["image/jpeg", "image/png", "image/webp"];
-            if (!allowed.includes(file.type) || file.size > 2 * 1024 * 1024) {
-                alert("La imagen debe ser JPG, PNG o WEBP (máximo 2 MB).");
+            if (!allowed.includes(file.type) || file.size > 3 * 1024 * 1024) {
+                alert("La imagen debe ser JPG, PNG o WEBP (máximo 3 MB).");
                 return callback("");
             }
             const reader = new FileReader();
             reader.onload = () => {
                 const img = new Image();
                 img.onload = () => {
-                    const maxW = 800;
+                    const maxW = 720;
                     let w = img.width, h = img.height;
                     if (w > maxW) { h = Math.round((h * maxW) / w); w = maxW; }
                     const canvas = document.createElement("canvas");
                     canvas.width = w; canvas.height = h;
                     canvas.getContext("2d").drawImage(img, 0, 0, w, h);
-                    callback(canvas.toDataURL("image/jpeg", 0.72));
+                    callback(canvas.toDataURL("image/jpeg", 0.68));
                 };
                 img.src = reader.result;
             };
@@ -861,7 +937,6 @@
                 catGrid.appendChild(card);
             });
 
-            // Tarjeta "+" para agregar categoría directo en el catálogo (solo dueños)
             if (isOwner) {
                 const addCatCard = document.createElement("div");
                 addCatCard.onclick = () => openCategoryEditorModal(null);
@@ -874,7 +949,6 @@
                 catGrid.appendChild(addCatCard);
             }
 
-            // Actualizar Selects del Formulario de Cotización
             const tipoSelect = document.getElementById("tipoMueble");
             const prevTipo = tipoSelect.value;
             tipoSelect.innerHTML = '<option value="" selected disabled>Selecciona un tipo de mueble...</option>';
@@ -945,7 +1019,6 @@
             const container = document.getElementById("category-items-container");
             container.innerHTML = "";
 
-            // Tarjeta "+" exclusiva para dueños dentro de la categoría
             if (isOwner) {
                 const addCard = document.createElement("div");
                 addCard.onclick = () => openItemEditorModal(categoryKey, null);
@@ -1249,7 +1322,7 @@
         function quickDeleteItem(catKey, idx) {
             if (!confirm("¿Eliminar este mueble de la categoría?")) return;
             state.catalog[catKey].items.splice(idx, 1);
-            saveState();
+            markUnsavedChanges(true);
             renderCatalogAndQuoteSelects();
             openCategoryModal(catKey);
         }
@@ -1258,7 +1331,7 @@
             if (editingItemIndex === null) return;
             if (!confirm("¿Seguro que deseas eliminar este mueble?")) return;
             state.catalog[currentCategoryKey].items.splice(editingItemIndex, 1);
-            saveState();
+            markUnsavedChanges(true);
             closeItemEditorModal();
             renderCatalogAndQuoteSelects();
             openCategoryModal(currentCategoryKey);
@@ -1301,7 +1374,7 @@
             if (Object.keys(state.catalog).length <= 1) return alert("Debe existir al menos una categoría.");
             if (!confirm("¿Eliminar esta categoría y todos sus muebles?")) return;
             delete state.catalog[editingCategoryKey];
-            saveState();
+            markUnsavedChanges(true);
             closeCategoryEditorModal();
             closeCategoryModal();
             renderCatalogAndQuoteSelects();
@@ -1335,7 +1408,7 @@
                 pill.querySelector("button").onclick = () => {
                     if (state.woods.length <= 1) return alert("Debe haber al menos una madera.");
                     state.woods.splice(idx, 1);
-                    saveState();
+                    markUnsavedChanges(true);
                     renderMaterialsLists();
                     renderCatalogAndQuoteSelects();
                 };
@@ -1354,12 +1427,26 @@
                 `;
                 pill.querySelector("button").onclick = () => {
                     state.fabrics.splice(idx, 1);
-                    saveState();
+                    markUnsavedChanges(true);
                     renderMaterialsLists();
                     renderCatalogAndQuoteSelects();
                 };
                 fabricsList.appendChild(pill);
             });
+        }
+
+        function showConfirmationModal(titulo, mensaje) {
+            const modal = document.getElementById("custom-modal");
+            document.getElementById("modal-title").textContent = titulo;
+            document.getElementById("modal-message").textContent = mensaje;
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function hideConfirmationModal() {
+            const modal = document.getElementById("custom-modal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
         }
 
         function esCorreoValido(correo) {
@@ -1369,13 +1456,13 @@
         /* ---------------- INICIALIZACIÓN DE EVENTOS ---------------- */
         document.addEventListener("DOMContentLoaded", () => {
             syncOwnerUI();
+            loadCatalogFromCloud();
 
             const btn = document.getElementById("mobile-menu-btn");
             const menu = document.getElementById("mobile-menu");
             btn.addEventListener("click", () => menu.classList.toggle("hidden"));
             menu.querySelectorAll("a").forEach(link => link.addEventListener("click", () => menu.classList.add("hidden")));
 
-            // Autenticación Dueños
             const loginModal = document.getElementById("owner-login-modal");
             const loginForm = document.getElementById("owner-login-form");
             const passInput = document.getElementById("owner-password-input");
@@ -1400,6 +1487,9 @@
             };
 
             const logout = () => {
+                if (hasUnsavedChanges && !confirm("Tienes cambios sin publicar en la nube. ¿Deseas salir sin guardarlos para todos?")) {
+                    return;
+                }
                 isOwner = false;
                 sessionStorage.removeItem(STORAGE_KEY_SESSION);
                 syncOwnerUI();
@@ -1426,7 +1516,6 @@
                 }
             });
 
-            // Guardar Mueble y sus Variantes
             document.getElementById("item-editor-form").addEventListener("submit", (e) => {
                 e.preventDefault();
                 const nombre = document.getElementById("editor-item-name").value.trim();
@@ -1455,13 +1544,12 @@
                     state.catalog[currentCategoryKey].items.push(newItem);
                 }
 
-                saveState();
+                markUnsavedChanges(true);
                 closeItemEditorModal();
                 renderCatalogAndQuoteSelects();
                 openCategoryModal(currentCategoryKey);
             });
 
-            // Guardar Categoría
             document.getElementById("cat-edit-file").addEventListener("change", (e) => {
                 fileToCompressedDataUrl(e.target.files[0], (dataUrl) => {
                     uploadedCatEditorDataUrl = dataUrl;
@@ -1498,7 +1586,7 @@
                     editingCategoryKey = key;
                 }
 
-                saveState();
+                markUnsavedChanges(true);
                 closeCategoryEditorModal();
                 renderCatalogAndQuoteSelects();
                 if (document.getElementById("category-modal").classList.contains("flex")) {
@@ -1506,7 +1594,6 @@
                 }
             });
 
-            // Agregar Maderas y Telas
             document.getElementById("add-wood-form").addEventListener("submit", (e) => {
                 e.preventDefault();
                 const nombre = document.getElementById("new-wood-name").value.trim();
@@ -1516,7 +1603,7 @@
                     return alert("Esa madera ya está registrada.");
                 }
                 state.woods.push({ nombre, hex });
-                saveState();
+                markUnsavedChanges(true);
                 renderMaterialsLists();
                 renderCatalogAndQuoteSelects();
                 e.target.reset();
@@ -1531,22 +1618,21 @@
                     return alert("Esa tela ya está registrada.");
                 }
                 state.fabrics.push({ nombre, hex });
-                saveState();
+                markUnsavedChanges(true);
                 renderMaterialsLists();
                 renderCatalogAndQuoteSelects();
                 e.target.reset();
             });
 
-            // Restablecer catálogo
             document.getElementById("btn-reset-catalog").addEventListener("click", () => {
-                if (!confirm("¿Restablecer categorías, muebles, maderas y telas a los valores iniciales?")) return;
-                localStorage.removeItem(STORAGE_KEY_STATE);
-                state = loadState();
+                if (!confirm("¿Restablecer categorías, muebles, maderas y telas a los valores iniciales? (Recuerda pulsar 'Guardar Cambios para Todos' si quieres aplicarlo en la nube).")) return;
+                state = getDefaultState();
+                markUnsavedChanges(true);
                 closeCategoryModal();
                 renderCatalogAndQuoteSelects();
             });
 
-            // Validación y Envío del Formulario de Cotización
+            // Formulario de Cotización
             const nombreInput = document.getElementById("nombre");
             const errNombre = document.getElementById("error-nombre");
             nombreInput.addEventListener("input", () => {
@@ -1578,21 +1664,6 @@
 
             const form = document.getElementById("contactForm");
             const submitBtn = document.getElementById("btn-submit-form");
-            const modal = document.getElementById("custom-modal");
-            const modalTitle = document.getElementById("modal-title");
-            const modalMessage = document.getElementById("modal-message");
-
-            const showModal = (titulo, mensaje) => {
-                modalTitle.textContent = titulo;
-                modalMessage.textContent = mensaje;
-                modal.classList.remove("hidden");
-                modal.classList.add("flex");
-            };
-
-            const hideModal = () => {
-                modal.classList.add("hidden");
-                modal.classList.remove("flex");
-            };
 
             form.addEventListener("submit", async (e) => {
                 e.preventDefault();
@@ -1668,14 +1739,14 @@
                         body: JSON.stringify(payload)
                     });
 
-                    showModal(
+                    showConfirmationModal(
                         "Solicitud Registrada",
                         "Su solicitud quedó registrada. La cotización formal, el anticipo del 50%, la liquidación en 3 a 4 meses y los pagos en efectivo o transferencia bancaria directa se realizan de manera presencial."
                     );
                     form.reset();
                     populateModeloSelect("");
                 } catch (err) {
-                    showModal(
+                    showConfirmationModal(
                         "Error al registrar",
                         "No se pudo guardar la solicitud en este momento. Intente de nuevo o utilice el botón de mensaje directo por WhatsApp."
                     );
@@ -1685,8 +1756,8 @@
                 }
             });
 
-            document.getElementById("close-modal-btn").addEventListener("click", hideModal);
-            document.getElementById("modal-overlay").addEventListener("click", hideModal);
+            document.getElementById("close-modal-btn").addEventListener("click", hideConfirmationModal);
+            document.getElementById("modal-overlay").addEventListener("click", hideConfirmationModal);
         });
     </script>
 </body>
