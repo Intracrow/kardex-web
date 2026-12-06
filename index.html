@@ -5,15 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kardex Mueblería | Diseño y Fabricación a la Medida</title>
 
-    <!-- Integración de Google Fonts -->
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
 
-    <!-- Integración de Tailwind CSS -->
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
 
-    <!-- Configuración personalizada de colores para la paleta de "Madera" -->
+    <!-- Paleta de colores -->
     <script>
         tailwind.config = {
             theme: {
@@ -61,7 +61,6 @@
     <nav class="fixed w-full z-40 bg-white/95 backdrop-blur-sm shadow-md transition-all duration-300">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-20">
-                <!-- Logotipo -->
                 <div class="flex-shrink-0 flex items-center gap-2">
                     <svg class="w-8 h-8 text-madera-oscura" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
@@ -69,7 +68,6 @@
                     <span class="font-serif font-bold text-2xl tracking-tight text-madera-oscura">Kardex<span class="text-madera-media">Web</span></span>
                 </div>
 
-                <!-- Menú Desktop -->
                 <div class="hidden md:flex space-x-8 items-center">
                     <a href="#inicio" class="text-madera-texto hover:text-madera-media font-medium transition">Inicio</a>
                     <a href="#catalogo" class="text-madera-texto hover:text-madera-media font-medium transition">Catálogo</a>
@@ -80,7 +78,6 @@
                     </button>
                 </div>
 
-                <!-- Botón Menú Móvil -->
                 <div class="md:hidden flex items-center">
                     <button id="mobile-menu-btn" class="text-madera-oscura focus:outline-none" aria-label="Abrir menú">
                         <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -91,7 +88,6 @@
             </div>
         </div>
 
-        <!-- Menú Desplegable Móvil -->
         <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 shadow-lg absolute w-full">
             <div class="px-4 pt-2 pb-6 space-y-2">
                 <a href="#inicio" class="block px-3 py-2 text-base font-medium text-madera-texto hover:bg-madera-clara rounded-md">Inicio</a>
@@ -104,6 +100,31 @@
             </div>
         </div>
     </nav>
+
+    <!-- Barra Flotante de Herramientas de Dueño (Solo visible al iniciar sesión) -->
+    <div id="owner-toolbar" class="hidden fixed top-20 left-0 right-0 z-30 bg-madera-texto text-white shadow-lg border-b border-madera-media/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span class="text-xs font-semibold tracking-wide uppercase text-madera-clara">Modo Edición Dueños</span>
+                <span class="hidden sm:inline text-xs text-gray-300">| Entra a cualquier categoría para agregar o editar muebles</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+                <button type="button" onclick="openMaterialsModal()" class="px-3 py-1.5 text-xs font-medium rounded-lg bg-madera-media hover:bg-[#a88258] text-white transition">
+                    Maderas y Telas
+                </button>
+                <button type="button" onclick="openCategoryEditorModal()" class="px-3 py-1.5 text-xs font-medium rounded-lg bg-white/10 hover:bg-white/20 text-white transition">
+                    + Categoría
+                </button>
+                <button type="button" id="btn-reset-catalog" class="px-3 py-1.5 text-xs font-medium rounded-lg border border-red-400/50 text-red-200 hover:bg-red-900/40 transition">
+                    Restablecer
+                </button>
+                <button type="button" id="btn-close-panel-logout" class="px-3 py-1.5 text-xs font-medium rounded-lg bg-white text-madera-oscura hover:bg-madera-clara transition">
+                    Salir
+                </button>
+            </div>
+        </div>
+    </div>
 
     <!-- 2. Hero Section -->
     <section id="inicio" class="relative pt-20 pb-32 lg:pt-32 lg:pb-48 bg-madera-oscura overflow-hidden">
@@ -133,229 +154,12 @@
         </div>
     </section>
 
-    <!-- Panel Exclusivo para Dueños (Diseño alineado con la paleta Madera) -->
-    <section id="owner-admin-panel" class="hidden py-20 bg-madera-clara/55 border-y border-madera-media/40">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-            <!-- Encabezado del Panel -->
-            <div class="bg-white rounded-2xl shadow-xl overflow-hidden border border-madera-media/20">
-                <div class="bg-madera-oscura px-6 sm:px-8 py-5 flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-madera-media">
-                    <div>
-                        <span class="text-xs font-semibold uppercase tracking-widest text-madera-clara">Panel de Administración — Kardex Mueblería</span>
-                        <h2 class="text-2xl md:text-3xl font-serif font-bold text-white mt-0.5">Gestión de Catálogo, Maderas, Telas y Combinaciones</h2>
-                    </div>
-                    <div class="flex flex-wrap gap-2.5">
-                        <button type="button" id="btn-reset-catalog" class="px-4 py-2 text-xs font-medium rounded-lg border border-madera-clara/60 text-madera-clara hover:bg-white/10 transition">
-                            Restablecer catálogo inicial
-                        </button>
-                        <button type="button" id="btn-close-panel-logout" class="px-4 py-2 text-xs font-medium rounded-lg bg-madera-media hover:bg-[#a88258] text-white transition">
-                            Cerrar sesión
-                        </button>
-                    </div>
-                </div>
-                <div class="px-6 sm:px-8 py-4 bg-[#FAFAFA] text-xs text-gray-600 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-                    <p>Los cambios se guardan localmente en este navegador y actualizan el portafolio, las combinaciones y el formulario de cotización.</p>
-                    <span class="font-medium text-madera-oscura">Chihuahua, Chih.</span>
-                </div>
-            </div>
-
-            <!-- 1. Tonos de Madera y Tipos de Tela -->
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                <!-- Tipos de Madera -->
-                <div class="bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden">
-                    <div class="bg-madera-oscura px-6 py-4 border-b border-madera-media/60">
-                        <h3 class="text-lg font-serif font-bold text-white">1A. Tonos y Tipos de Madera</h3>
-                    </div>
-                    <div class="p-6">
-                        <form id="add-color-form" class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-5">
-                            <input type="text" id="new-color-name" required placeholder="Ej. Caoba Clásica" class="sm:col-span-2 px-3.5 py-2.5 rounded-lg border border-gray-300 bg-gray-50 focus:bg-white focus:ring-2 focus:ring-madera-media focus:border-transparent text-sm">
-                            <div class="flex items-center gap-2">
-                                <input type="color" id="new-color-hex" value="#6F4E37" class="h-10 w-12 rounded-lg border border-gray-300 cursor-pointer bg-white">
-                                <button type="submit" class="flex-1 px-3 py-2.5 rounded-lg bg-madera-oscura hover:bg-madera-media text-white text-xs font-semibold transition">
-                                    + Agregar
-                                </button>
-                            </div>
-                        </form>
-                        <div id="admin-colors-list" class="flex flex-wrap gap-2"></div>
-                    </div>
-                </div>
-
-                <!-- Tipos de Tela (Sillones / Tapicería) -->
-                <div class="bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden">
-                    <div class="bg-madera-oscura px-6 py-4 border-b border-madera-media/60">
-                        <h3 class="text-lg font-serif font-bold text-white">1B. Tipos de Tela (Estilos de Sillones / Tapicería)</h3>
-                    </div>
-                    <div class="p-6">
-                        <form id="add-fabric-form" class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-5">
-                            <input type="text" id="new-fabric-name" required placeholder="Ej. Lino Arena / Suede Gris" class="sm:col-span-2 px-3.5 py-2.5 rounded-lg border border-gray-300 bg-gray-50 focus:bg-white focus:ring-2 focus:ring-madera-media focus:border-transparent text-sm">
-                            <div class="flex items-center gap-2">
-                                <input type="color" id="new-fabric-hex" value="#C2B280" class="h-10 w-12 rounded-lg border border-gray-300 cursor-pointer bg-white">
-                                <button type="submit" class="flex-1 px-3 py-2.5 rounded-lg bg-madera-oscura hover:bg-madera-media text-white text-xs font-semibold transition">
-                                    + Agregar
-                                </button>
-                            </div>
-                        </form>
-                        <div id="admin-fabrics-list" class="flex flex-wrap gap-2"></div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 2. Categorías -->
-            <div class="bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden">
-                <div class="bg-madera-oscura px-6 py-4 border-b border-madera-media/60">
-                    <h3 class="text-lg font-serif font-bold text-white">2. Categorías del Catálogo</h3>
-                </div>
-                <div class="p-6 md:p-8">
-                    <form id="add-category-form" class="space-y-4 mb-6">
-                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                            <div>
-                                <label class="block text-xs font-medium text-madera-texto mb-1">Título de categoría *</label>
-                                <input type="text" id="new-cat-title" required placeholder="Ej. Comedores y Mesas" class="w-full px-3.5 py-2.5 rounded-lg border border-gray-300 bg-gray-50 focus:bg-white focus:ring-2 focus:ring-madera-media focus:border-transparent text-sm">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-medium text-madera-texto mb-1">Valor en formulario de cotización *</label>
-                                <input type="text" id="new-cat-formtipo" required placeholder="Ej. Comedor / Mesa" class="w-full px-3.5 py-2.5 rounded-lg border border-gray-300 bg-gray-50 focus:bg-white focus:ring-2 focus:ring-madera-media focus:border-transparent text-sm">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-medium text-madera-texto mb-1">URL de portada *</label>
-                                <input type="text" id="new-cat-image" required placeholder="https://..." class="w-full px-3.5 py-2.5 rounded-lg border border-gray-300 bg-gray-50 focus:bg-white focus:ring-2 focus:ring-madera-media focus:border-transparent text-sm">
-                            </div>
-                        </div>
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-end">
-                            <div>
-                                <label class="block text-xs font-medium text-madera-texto mb-1">O subir imagen de portada (JPG/PNG/WEBP, máx. 1 MB)</label>
-                                <input type="file" id="new-cat-file" accept="image/jpeg,image/png,image/webp" class="text-xs text-gray-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-medium file:bg-madera-clara file:text-madera-oscura hover:file:bg-madera-media/30">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-medium text-madera-texto mb-1">Descripción breve</label>
-                                <input type="text" id="new-cat-desc" placeholder="Muebles personalizados fabricados a la medida." class="w-full px-3.5 py-2 rounded-lg border border-gray-300 bg-gray-50 focus:bg-white focus:ring-2 focus:ring-madera-media focus:border-transparent text-sm">
-                            </div>
-                        </div>
-                        <div>
-                            <button type="submit" class="px-5 py-2.5 rounded-lg bg-madera-media hover:bg-madera-oscura text-white text-sm font-medium shadow transition">
-                                + Agregar Categoría
-                            </button>
-                        </div>
-                    </form>
-                    <div id="admin-categories-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 border-t border-gray-100 pt-6"></div>
-                </div>
-            </div>
-
-            <!-- 3. Muebles por Categoría con Combinaciones Madera + Tela -->
-            <div class="bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden">
-                <div class="bg-madera-oscura px-6 py-4 border-b border-madera-media/60">
-                    <h3 class="text-lg font-serif font-bold text-white">3. Muebles y Combinaciones de Materiales (Madera + Tela)</h3>
-                </div>
-                <div class="p-6 md:p-8">
-                    <form id="add-item-form" class="space-y-6 mb-8">
-                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                            <div>
-                                <label class="block text-xs font-medium text-madera-texto mb-1">Categoría destino *</label>
-                                <select id="new-item-category" class="w-full px-3.5 py-2.5 rounded-lg border border-gray-300 bg-gray-50 focus:bg-white focus:ring-2 focus:ring-madera-media focus:border-transparent text-sm"></select>
-                            </div>
-                            <div>
-                                <label class="block text-xs font-medium text-madera-texto mb-1">Nombre del mueble *</label>
-                                <input type="text" id="new-item-name" required placeholder="Ej. Comedor Imperial 6 Sillas" class="w-full px-3.5 py-2.5 rounded-lg border border-gray-300 bg-gray-50 focus:bg-white focus:ring-2 focus:ring-madera-media focus:border-transparent text-sm">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-medium text-madera-texto mb-1">URL imagen principal del mueble *</label>
-                                <input type="text" id="new-item-image" placeholder="https://..." class="w-full px-3.5 py-2.5 rounded-lg border border-gray-300 bg-gray-50 focus:bg-white focus:ring-2 focus:ring-madera-media focus:border-transparent text-sm">
-                            </div>
-                        </div>
-
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-end">
-                            <div>
-                                <label class="block text-xs font-medium text-madera-texto mb-1">Subir imagen principal (JPG/PNG/WEBP, máx. 1 MB)</label>
-                                <input type="file" id="new-item-file" accept="image/jpeg,image/png,image/webp" class="text-xs text-gray-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-medium file:bg-madera-clara file:text-madera-oscura hover:file:bg-madera-media/30">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-medium text-madera-texto mb-1">Descripción *</label>
-                                <input type="text" id="new-item-desc" required placeholder="Descripción breve del mueble, estructura y acabados" class="w-full px-3.5 py-2 rounded-lg border border-gray-300 bg-gray-50 focus:bg-white focus:ring-2 focus:ring-madera-media focus:border-transparent text-sm">
-                            </div>
-                        </div>
-
-                        <!-- Constructor de Combinación (1 Madera + 1 Tela = 1 Imagen con Especificación de Ambos Materiales) -->
-                        <div class="rounded-xl border-2 border-madera-media/50 bg-madera-clara/25 p-5 space-y-4">
-                            <div>
-                                <h4 class="text-xs font-bold uppercase tracking-wider text-madera-oscura">
-                                    Combinación de Dos Materiales (Madera + Tela en una sola imagen)
-                                </h4>
-                                <p class="text-xs text-gray-600 mt-0.5">
-                                    Elija el tipo de madera y el tipo de tela para este mueble y asigne una imagen. El cliente verá esa única imagen junto con la especificación de ambos materiales.
-                                </p>
-                            </div>
-
-                            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 items-end">
-                                <div>
-                                    <label class="block text-[11px] font-semibold text-madera-texto mb-1">Tipo de Madera</label>
-                                    <select id="combo-madera-select" class="w-full px-3 py-2 rounded-lg border border-gray-300 bg-white text-xs"></select>
-                                </div>
-                                <div>
-                                    <label class="block text-[11px] font-semibold text-madera-texto mb-1">Tipo de Tela</label>
-                                    <select id="combo-tela-select" class="w-full px-3 py-2 rounded-lg border border-gray-300 bg-white text-xs"></select>
-                                </div>
-                                <div>
-                                    <label class="block text-[11px] font-semibold text-madera-texto mb-1">URL imagen de la combinación</label>
-                                    <input type="text" id="combo-image-url" placeholder="https://..." class="w-full px-3 py-2 rounded-lg border border-gray-300 bg-white text-xs">
-                                </div>
-                                <div>
-                                    <button type="button" id="btn-add-combo" class="w-full px-4 py-2 rounded-lg bg-madera-media hover:bg-madera-oscura text-white text-xs font-semibold transition">
-                                        + Añadir Combinación
-                                    </button>
-                                </div>
-                            </div>
-
-                            <div>
-                                <label class="block text-[11px] text-gray-600 mb-1">O subir foto de la combinación (JPG/PNG/WEBP, máx. 1 MB):</label>
-                                <input type="file" id="combo-image-file" accept="image/jpeg,image/png,image/webp" class="text-xs text-gray-600">
-                            </div>
-
-                            <div id="draft-combinations-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 pt-1"></div>
-                        </div>
-
-                        <!-- Asignación de Maderas + Imagen por Madera -->
-                        <div class="rounded-xl border border-madera-media/30 bg-[#FAFAFA] p-4 space-y-3">
-                            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
-                                <label class="block text-xs font-bold uppercase tracking-wider text-madera-oscura">
-                                    Tonos de madera individuales e imagen asignada por madera
-                                </label>
-                                <span class="text-[11px] text-gray-500">Se usa cuando el mueble no lleva combinaciones Madera + Tela.</span>
-                            </div>
-                            <div id="new-item-colors-builder" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
-                        </div>
-
-                        <!-- Asignación de Telas + Imagen por Tela -->
-                        <div class="rounded-xl border border-madera-media/30 bg-[#FAFAFA] p-4 space-y-3">
-                            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
-                                <label class="block text-xs font-bold uppercase tracking-wider text-madera-oscura">
-                                    Tipos de tela individuales e imagen asignada por tela
-                                </label>
-                                <span class="text-[11px] text-gray-500">Opcional para variantes individuales de tapicería.</span>
-                            </div>
-                            <div id="new-item-fabrics-builder" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
-                        </div>
-
-                        <div>
-                            <button type="submit" class="px-6 py-3 rounded-lg bg-madera-oscura hover:bg-madera-media text-white text-sm font-medium shadow-md transition">
-                                + Guardar Mueble en la Categoría
-                            </button>
-                        </div>
-                    </form>
-
-                    <div class="border-t border-gray-200 pt-6">
-                        <label class="block text-xs font-bold uppercase tracking-wider text-madera-oscura mb-4">Muebles registrados en la categoría seleccionada:</label>
-                        <div id="admin-items-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
     <!-- 3. Galería de Catálogo Principal -->
     <section id="catalogo" class="py-20 bg-[#FAFAFA]">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-16">
                 <h2 class="text-3xl md:text-4xl font-serif font-bold text-madera-oscura mb-4">Nuestro Portafolio</h2>
-                <p class="text-gray-600 max-w-2xl mx-auto">Haz clic en cualquier categoría para abrir la galería de modelos y revisar acabados en madera y tela.</p>
+                <p class="text-gray-600 max-w-2xl mx-auto">Haz clic en cualquier categoría para explorar los modelos disponibles y ver sus combinaciones de madera y tela.</p>
             </div>
 
             <div id="catalog-categories-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8"></div>
@@ -366,7 +170,7 @@
         </div>
     </section>
 
-    <!-- Modal 1: Galería de la Categoría Seleccionada -->
+    <!-- Modal 1: Galería de la Categoría Seleccionada (Con botón "+" y edición directa para dueños) -->
     <div id="category-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 md:p-8">
         <div class="absolute inset-0 bg-black/70 backdrop-blur-sm" onclick="closeCategoryModal()"></div>
 
@@ -374,13 +178,18 @@
             <div class="bg-madera-oscura text-white px-6 py-5 flex items-center justify-between border-b border-madera-media flex-shrink-0">
                 <div>
                     <h3 id="category-modal-title" class="font-serif font-bold text-2xl text-madera-clara">Detalle de Categoría</h3>
-                    <p class="text-xs text-gray-300 mt-0.5">Seleccione un mueble para ampliar la imagen y revisar sus materiales</p>
+                    <p id="category-modal-subtitle" class="text-xs text-gray-300 mt-0.5">Seleccione un mueble para ampliar la imagen y ver variantes de materiales</p>
                 </div>
-                <button onclick="closeCategoryModal()" class="text-madera-clara hover:text-white p-2 rounded-lg hover:bg-white/10 transition-colors">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-                    </svg>
-                </button>
+                <div class="flex items-center gap-2">
+                    <button id="btn-edit-current-category" type="button" onclick="openCategoryEditorModal(currentCategoryKey)" class="hidden px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-medium text-madera-clara transition">
+                        Editar Categoría
+                    </button>
+                    <button onclick="closeCategoryModal()" class="text-madera-clara hover:text-white p-2 rounded-lg hover:bg-white/10 transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
             </div>
 
             <div class="p-6 md:p-8 overflow-y-auto custom-scrollbar bg-gray-50 flex-1">
@@ -396,7 +205,7 @@
         </div>
     </div>
 
-    <!-- Modal 2: Ventana de Mueble en Grande -->
+    <!-- Modal 2: Ventana de Mueble en Grande (Con botones de Variantes Madera/Tela) -->
     <div id="product-detail-modal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 sm:p-6">
         <div class="absolute inset-0 bg-black/80 backdrop-blur-md" onclick="closeProductDetailModal()"></div>
 
@@ -408,41 +217,29 @@
             </button>
 
             <div class="w-full md:w-3/5 bg-black flex items-center justify-center relative min-h-[280px] md:min-h-[420px]">
-                <img id="detail-image" src="" alt="Mueble ampliado" class="w-full h-full object-cover max-h-[500px] transition-opacity duration-200">
-                <div id="detail-variant-caption" class="absolute bottom-3 left-3 bg-black/75 backdrop-blur-sm px-3 py-1.5 rounded text-white text-xs">
-                    Vista de referencia
+                <img id="detail-image" src="" alt="Mueble ampliado" class="w-full h-full object-cover max-h-[520px] transition-opacity duration-200">
+                <div class="absolute bottom-3 left-3 bg-black/65 backdrop-blur-sm px-3 py-1 rounded text-white text-xs">
+                    * Vista de referencia
                 </div>
             </div>
 
             <div class="w-full md:w-2/5 p-6 md:p-8 flex flex-col justify-between bg-white overflow-y-auto custom-scrollbar">
                 <div>
-                    <span id="detail-category-badge" class="text-xs font-semibold uppercase tracking-wider text-madera-media">Categoría</span>
+                    <div class="flex items-center justify-between gap-2">
+                        <span id="detail-category-badge" class="text-xs font-semibold uppercase tracking-wider text-madera-media">Categoría</span>
+                        <button id="detail-owner-edit-btn" type="button" onclick="openItemEditorFromDetail()" class="hidden text-xs font-semibold text-madera-oscura bg-madera-clara hover:bg-madera-media hover:text-white px-2.5 py-1 rounded transition">
+                            Editar Mueble
+                        </button>
+                    </div>
                     <h3 id="detail-title" class="font-serif font-bold text-2xl text-madera-oscura mt-1 mb-3">Nombre del Mueble</h3>
-                    <p id="detail-description" class="text-sm text-gray-600 leading-relaxed mb-5">Descripción detallada del mueble.</p>
+                    <p id="detail-description" class="text-sm text-gray-600 leading-relaxed mb-6">Descripción detallada del mueble.</p>
 
-                    <!-- Modo Combinación (1 Imagen + Especificación de Madera y Tela) -->
-                    <div id="detail-combos-section" class="hidden border-t border-b border-gray-100 py-4 mb-6 space-y-3">
-                        <label class="block text-xs font-bold uppercase tracking-wider text-madera-oscura">
-                            Combinación de Materiales:
+                    <div class="border-t border-b border-gray-100 py-4 mb-6">
+                        <label class="block text-xs font-bold uppercase tracking-wider text-madera-oscura mb-1">
+                            Acabado / Combinación:
                         </label>
-                        <div id="combo-buttons-list" class="flex flex-wrap gap-2"></div>
-                        <div id="selected-combo-spec" class="p-3 rounded-xl bg-madera-clara/45 border border-madera-media/40 text-xs text-madera-texto space-y-1"></div>
-                    </div>
-
-                    <!-- Selector Individual de Madera -->
-                    <div id="detail-color-section" class="border-t border-gray-100 py-4">
-                        <label class="block text-xs font-bold uppercase tracking-wider text-madera-oscura mb-2">
-                            Tono de Madera: <span id="selected-color-name" class="font-normal text-madera-media">Encino Natural</span>
-                        </label>
-                        <div id="color-swatches" class="flex flex-wrap gap-3"></div>
-                    </div>
-
-                    <!-- Selector Individual de Tela -->
-                    <div id="detail-fabric-section" class="border-t border-b border-gray-100 py-4 mb-6">
-                        <label class="block text-xs font-bold uppercase tracking-wider text-madera-oscura mb-2">
-                            Tipo de Tela: <span id="selected-fabric-name" class="font-normal text-madera-media">No aplica</span>
-                        </label>
-                        <div id="fabric-swatches" class="flex flex-wrap gap-3"></div>
+                        <p id="selected-variant-label" class="text-sm font-medium text-madera-media mb-3">Encino Natural</p>
+                        <div id="variant-buttons-container" class="flex flex-wrap gap-2"></div>
                     </div>
                 </div>
 
@@ -457,6 +254,150 @@
                         Volver a la Galería
                     </button>
                 </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Dueños A: Agregar / Editar Mueble y Variantes (Mismo estilo visual que la galería) -->
+    <div id="item-editor-modal" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 sm:p-6">
+        <div class="absolute inset-0 bg-black/75 backdrop-blur-sm" onclick="closeItemEditorModal()"></div>
+
+        <div class="relative bg-white w-full max-w-4xl rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh] z-10">
+            <div class="bg-madera-oscura text-white px-6 py-4 flex items-center justify-between border-b border-madera-media flex-shrink-0">
+                <div>
+                    <h3 id="item-editor-modal-title" class="font-serif font-bold text-xl text-madera-clara">Agregar Mueble</h3>
+                    <p id="item-editor-category-label" class="text-xs text-gray-300">Categoría</p>
+                </div>
+                <button type="button" onclick="closeItemEditorModal()" class="text-madera-clara hover:text-white p-1.5 rounded-lg hover:bg-white/10">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+
+            <form id="item-editor-form" class="p-6 overflow-y-auto custom-scrollbar space-y-6 flex-1 bg-gray-50">
+                <!-- Datos Generales del Mueble -->
+                <div class="bg-white p-5 rounded-xl border border-gray-200 space-y-4">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-madera-oscura">1. Información General del Mueble</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-medium text-gray-700 mb-1">Nombre del mueble *</label>
+                            <input type="text" id="editor-item-name" required placeholder="Ej. Comedor Moderno 6 Sillas" class="w-full px-3.5 py-2 rounded-lg border border-gray-300 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-gray-700 mb-1">Descripción breve *</label>
+                            <input type="text" id="editor-item-desc" required placeholder="Ej. Cubierta sólida con sillas tapizadas" class="w-full px-3.5 py-2 rounded-lg border border-gray-300 text-sm">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Variantes (Imagen + Madera + Tela) -->
+                <div class="bg-white p-5 rounded-xl border border-gray-200 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-madera-oscura">2. Imagen y Combinaciones de Madera / Tela</h4>
+                            <p class="text-xs text-gray-500">Agrega 1 combinación (imagen única) o varias combinaciones (creará botones para el cliente).</p>
+                        </div>
+                        <button type="button" onclick="addVariantRow()" class="px-3.5 py-1.5 rounded-lg bg-madera-media hover:bg-madera-oscura text-white text-xs font-semibold transition">
+                            + Agregar Otra Variante
+                        </button>
+                    </div>
+
+                    <div id="editor-variants-list" class="space-y-4"></div>
+                </div>
+            </form>
+
+            <div class="bg-white border-t border-gray-200 px-6 py-4 flex items-center justify-between gap-3 flex-shrink-0">
+                <button type="button" id="btn-delete-item-inside-editor" onclick="deleteEditingItem()" class="hidden px-4 py-2 rounded-lg border border-red-300 text-red-600 hover:bg-red-50 text-xs font-medium">
+                    Eliminar Mueble
+                </button>
+                <div class="flex items-center gap-3 ml-auto">
+                    <button type="button" onclick="closeItemEditorModal()" class="px-4 py-2 rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-700 text-sm font-medium">
+                        Cancelar
+                    </button>
+                    <button type="submit" form="item-editor-form" class="px-6 py-2 rounded-lg bg-madera-oscura hover:bg-madera-media text-white text-sm font-medium shadow">
+                        Guardar Mueble
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Dueños B: Agregar / Editar Categoría -->
+    <div id="category-editor-modal" class="fixed inset-0 z-[75] hidden items-center justify-center p-4">
+        <div class="absolute inset-0 bg-black/75 backdrop-blur-sm" onclick="closeCategoryEditorModal()"></div>
+        <div class="relative bg-white w-full max-w-lg rounded-2xl shadow-2xl overflow-hidden z-10">
+            <div class="bg-madera-oscura text-white px-6 py-4 flex items-center justify-between">
+                <h3 id="cat-editor-title" class="font-serif font-bold text-lg text-madera-clara">Nueva Categoría</h3>
+                <button type="button" onclick="closeCategoryEditorModal()" class="text-madera-clara hover:text-white">&times;</button>
+            </div>
+            <form id="category-editor-form" class="p-6 space-y-4">
+                <div>
+                    <label class="block text-xs font-medium text-gray-700 mb-1">Nombre de la Categoría *</label>
+                    <input type="text" id="cat-edit-title" required placeholder="Ej. Recámaras y Cabeceras" class="w-full px-3.5 py-2 rounded-lg border border-gray-300 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-gray-700 mb-1">Nombre en Formulario de Cotización *</label>
+                    <input type="text" id="cat-edit-formtipo" required placeholder="Ej. Recámara" class="w-full px-3.5 py-2 rounded-lg border border-gray-300 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-gray-700 mb-1">Descripción breve *</label>
+                    <input type="text" id="cat-edit-desc" required placeholder="Muebles fabricados a la medida." class="w-full px-3.5 py-2 rounded-lg border border-gray-300 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-gray-700 mb-1">Imagen de portada (URL o archivo) *</label>
+                    <input type="text" id="cat-edit-image" required placeholder="https://..." class="w-full px-3.5 py-2 rounded-lg border border-gray-300 text-sm mb-2">
+                    <input type="file" id="cat-edit-file" accept="image/jpeg,image/png,image/webp" class="text-xs text-gray-600">
+                </div>
+                <div class="pt-2 flex items-center justify-between gap-2">
+                    <button type="button" id="btn-delete-cat-editor" onclick="deleteEditingCategory()" class="hidden px-3 py-2 text-xs text-red-600 border border-red-200 rounded-lg hover:bg-red-50">
+                        Eliminar Categoría
+                    </button>
+                    <div class="flex gap-2 ml-auto">
+                        <button type="button" onclick="closeCategoryEditorModal()" class="px-4 py-2 text-sm bg-gray-100 rounded-lg">Cancelar</button>
+                        <button type="submit" class="px-5 py-2 text-sm bg-madera-oscura text-white rounded-lg hover:bg-madera-media">Guardar</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Dueños C: Gestionar Maderas y Telas -->
+    <div id="materials-modal" class="fixed inset-0 z-[75] hidden items-center justify-center p-4">
+        <div class="absolute inset-0 bg-black/75 backdrop-blur-sm" onclick="closeMaterialsModal()"></div>
+        <div class="relative bg-white w-full max-w-3xl rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh] z-10">
+            <div class="bg-madera-oscura text-white px-6 py-4 flex items-center justify-between">
+                <div>
+                    <h3 class="font-serif font-bold text-xl text-madera-clara">Catálogo de Maderas y Telas</h3>
+                    <p class="text-xs text-gray-300">Administra las opciones disponibles para asignar a los muebles</p>
+                </div>
+                <button type="button" onclick="closeMaterialsModal()" class="text-madera-clara hover:text-white text-2xl leading-none">&times;</button>
+            </div>
+
+            <div class="p-6 overflow-y-auto custom-scrollbar grid grid-cols-1 md:grid-cols-2 gap-6 bg-gray-50">
+                <!-- Maderas -->
+                <div class="bg-white p-5 rounded-xl border border-gray-200 space-y-4">
+                    <h4 class="font-serif font-bold text-lg text-madera-oscura">Maderas</h4>
+                    <form id="add-wood-form" class="flex gap-2">
+                        <input type="text" id="new-wood-name" required placeholder="Ej. Encino Americano" class="flex-1 px-3 py-2 rounded-lg border border-gray-300 text-sm">
+                        <input type="color" id="new-wood-hex" value="#8B5A2B" title="Color identificador" class="w-10 h-9 rounded border border-gray-300 cursor-pointer">
+                        <button type="submit" class="px-3.5 py-2 rounded-lg bg-madera-oscura hover:bg-madera-media text-white text-xs font-semibold">+</button>
+                    </form>
+                    <div id="woods-list" class="flex flex-wrap gap-2"></div>
+                </div>
+
+                <!-- Telas -->
+                <div class="bg-white p-5 rounded-xl border border-gray-200 space-y-4">
+                    <h4 class="font-serif font-bold text-lg text-madera-oscura">Telas y Tapices</h4>
+                    <form id="add-fabric-form" class="flex gap-2">
+                        <input type="text" id="new-fabric-name" required placeholder="Ej. Mezclilla Azul" class="flex-1 px-3 py-2 rounded-lg border border-gray-300 text-sm">
+                        <input type="color" id="new-fabric-hex" value="#4A6B82" title="Color identificador" class="w-10 h-9 rounded border border-gray-300 cursor-pointer">
+                        <button type="submit" class="px-3.5 py-2 rounded-lg bg-madera-oscura hover:bg-madera-media text-white text-xs font-semibold">+</button>
+                    </form>
+                    <div id="fabrics-list" class="flex flex-wrap gap-2"></div>
+                </div>
+            </div>
+
+            <div class="bg-white border-t px-6 py-3 text-right">
+                <button type="button" onclick="closeMaterialsModal()" class="px-5 py-2 bg-madera-oscura text-white text-sm rounded-lg hover:bg-madera-media">Listo</button>
             </div>
         </div>
     </div>
@@ -524,7 +465,7 @@
         </div>
     </section>
 
-    <!-- 5. Formulario Estructurado de Solicitud de Cotización -->
+    <!-- 5. Formulario de Solicitud de Cotización -->
     <section id="contacto" class="py-20 bg-white">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-12">
@@ -573,17 +514,17 @@
                         </div>
 
                         <div>
-                            <label for="material" class="block text-sm font-medium text-gray-700 mb-1">Material / Tono o Tela Preestablecida *</label>
+                            <label for="material" class="block text-sm font-medium text-gray-700 mb-1">Madera / Tela de Referencia *</label>
                             <select id="material" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-madera-media focus:border-transparent transition bg-gray-50 focus:bg-white">
-                                <option value="" selected disabled>Selecciona material, tono o tela...</option>
+                                <option value="" selected disabled>Selecciona madera o combinación...</option>
                             </select>
-                            <p id="error-material" class="text-xs text-red-600 mt-1 hidden">Seleccione un material, tono o tela.</p>
+                            <p id="error-material" class="text-xs text-red-600 mt-1 hidden">Seleccione un material o combinación.</p>
                         </div>
                     </div>
 
                     <div>
                         <label for="aclaraciones" class="block text-sm font-medium text-gray-700 mb-1">Aclaraciones adicionales (Opcional)</label>
-                        <textarea id="aclaraciones" rows="3" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-madera-media focus:border-transparent transition bg-gray-50 focus:bg-white resize-none" placeholder="Ej. Medidas aproximadas, horario sugerido para acudir a oficina o alguna aclaración puntual..."></textarea>
+                        <textarea id="aclaraciones" rows="3" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-madera-media focus:border-transparent transition bg-gray-50 focus:bg-white resize-none" placeholder="Ej. Medidas aproximadas, combinación de tela deseada, horario sugerido para acudir a oficina..."></textarea>
                     </div>
 
                     <div class="bg-gray-50 p-4 rounded-lg text-xs text-gray-500 flex items-start gap-2">
@@ -626,7 +567,7 @@
                     <button type="button" id="footer-owner-btn" class="text-gray-400 hover:text-madera-clara underline">
                         Acceso Dueños
                     </button>
-                    <span id="owner-session-badge" class="hidden px-2.5 py-1 rounded bg-madera-oscura border border-madera-media/50 text-madera-clara font-medium">
+                    <span id="owner-session-badge" class="hidden px-2 py-0.5 rounded bg-amber-700/40 text-amber-200 font-medium">
                         Modo Dueño Activo
                         <button type="button" id="owner-logout-btn" class="ml-2 underline text-white">Salir</button>
                     </span>
@@ -641,7 +582,7 @@
        rel="noopener noreferrer"
        class="fixed bottom-6 right-6 bg-[#25D366] text-white p-4 rounded-full shadow-2xl hover:bg-[#128C7E] hover:scale-110 transition-all duration-300 z-40 flex items-center justify-center group"
        aria-label="Contactar por WhatsApp">
-        <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
             <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.614-.087-.112-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.099.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.082 21.319c-1.488 0-2.946-.381-4.229-1.101l-4.707 1.236 1.258-4.595c-.792-1.328-1.21-2.862-1.21-4.445 0-5.457 4.44-9.897 9.897-9.897 5.457 0 9.898 4.44 9.898 9.897 0 5.458-4.441 9.897-9.897 9.897l-.01-.002z"/>
         </svg>
         <span class="absolute right-16 bg-gray-900 text-white text-xs font-semibold px-3 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
@@ -652,30 +593,28 @@
     <!-- Modal de Inicio de Sesión para Dueños -->
     <div id="owner-login-modal" class="fixed inset-0 z-[110] hidden items-center justify-center p-4">
         <div class="absolute inset-0 bg-black/70 backdrop-blur-sm" id="owner-login-overlay"></div>
-        <div class="relative bg-white rounded-2xl shadow-2xl overflow-hidden max-w-md w-full z-10 border border-madera-media/20">
-            <div class="bg-madera-oscura px-6 py-4 flex items-center justify-between border-b border-madera-media">
-                <h3 class="text-xl font-serif font-bold text-white">Acceso Exclusivo Dueños</h3>
-                <button type="button" id="close-owner-login-btn" class="text-madera-clara hover:text-white text-2xl leading-none">&times;</button>
+        <div class="relative bg-white rounded-2xl shadow-2xl p-6 sm:p-8 max-w-md w-full z-10 border border-gray-100">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-xl font-serif font-bold text-madera-oscura">Acceso Exclusivo Dueños</h3>
+                <button type="button" id="close-owner-login-btn" class="text-gray-400 hover:text-gray-700 text-xl leading-none">&times;</button>
             </div>
-            <div class="p-6 sm:p-8">
-                <p class="text-xs text-gray-600 mb-5 leading-relaxed">
-                    Inicie sesión para administrar categorías, muebles, maderas, telas y combinaciones.
-                </p>
-                <form id="owner-login-form" class="space-y-4">
-                    <div>
-                        <label for="owner-password-input" class="block text-sm font-medium text-madera-texto mb-1">Contraseña de administración</label>
-                        <input type="password" id="owner-password-input" required class="w-full px-4 py-2.5 rounded-lg border border-gray-300 bg-gray-50 focus:bg-white focus:ring-2 focus:ring-madera-media focus:border-transparent" placeholder="Ingrese la contraseña">
-                        <p id="owner-login-error" class="text-xs text-red-600 mt-1 hidden">Contraseña incorrecta.</p>
-                    </div>
-                    <button type="submit" class="w-full py-2.5 px-4 rounded-lg bg-madera-oscura hover:bg-madera-media text-white font-medium text-sm shadow transition">
-                        Entrar al Panel
-                    </button>
-                </form>
-            </div>
+            <p class="text-xs text-gray-600 mb-4">
+                Inicie sesión para administrar categorías, muebles, maderas, telas y variantes directamente desde el catálogo.
+            </p>
+            <form id="owner-login-form" class="space-y-4">
+                <div>
+                    <label for="owner-password-input" class="block text-sm font-medium text-gray-700 mb-1">Contraseña de administración</label>
+                    <input type="password" id="owner-password-input" required class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:ring-2 focus:ring-madera-media focus:border-transparent" placeholder="Ingrese la contraseña">
+                    <p id="owner-login-error" class="text-xs text-red-600 mt-1 hidden">Contraseña incorrecta.</p>
+                </div>
+                <button type="submit" class="w-full py-2.5 px-4 rounded-lg bg-madera-oscura hover:bg-madera-media text-white font-medium text-sm transition">
+                    Entrar al Modo Edición
+                </button>
+            </form>
         </div>
     </div>
 
-    <!-- Modal de Confirmación -->
+    <!-- Modal de Confirmación de Cotización -->
     <div id="custom-modal" class="fixed inset-0 z-[100] hidden items-center justify-center">
         <div class="absolute inset-0 bg-black bg-opacity-60 backdrop-blur-sm" id="modal-overlay"></div>
         <div class="relative bg-white rounded-2xl shadow-2xl p-8 max-w-sm w-full mx-4">
@@ -698,30 +637,26 @@
         </div>
     </div>
 
-    <!-- Scripts de Interacción, Catálogo Dinámico y Panel de Dueños -->
     <script>
         const GOOGLE_SHEETS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbznvnrB0k9jnrsdmqBHVmqCuG-Wyx2tnGX7t_KnbpF_4DMIMX_UuHGv3xPCiz1gQKxH/exec";
-        const OWNER_PASSWORD = "kardex2026"; // Cambia esta contraseña antes de publicar
+        const OWNER_PASSWORD = "kardex2026";
 
-        const STORAGE_KEY_CATALOG = "kardex_catalog_v3";
-        const STORAGE_KEY_COLORS = "kardex_colors_v2";
-        const STORAGE_KEY_FABRICS = "kardex_fabrics_v1";
+        const STORAGE_KEY_STATE = "kardex_catalog_v2";
         const STORAGE_KEY_SESSION = "kardex_owner_logged_in";
 
-        const DEFAULT_COLORS = [
+        const DEFAULT_WOODS = [
             { nombre: "Encino Natural", hex: "#D2B48C" },
             { nombre: "Nogal Oscuro", hex: "#4A2E1B" },
             { nombre: "Caoba Clásica", hex: "#6A2B28" },
             { nombre: "Cedro Tostado", hex: "#8B5A2B" },
-            { nombre: "Pino Escandinavo", hex: "#EEDC82" },
-            { nombre: "Gris Ahumado", hex: "#708090" }
+            { nombre: "Pino Escandinavo", hex: "#EEDC82" }
         ];
 
         const DEFAULT_FABRICS = [
-            { nombre: "Lino Natural", hex: "#D8CFC2" },
-            { nombre: "Suede Chocolate", hex: "#5C4033" },
-            { nombre: "Terciopelo Gris", hex: "#7A8288" },
-            { nombre: "Chenille Arena", hex: "#C8B69E" }
+            { nombre: "Mezclilla Azul", hex: "#3B5978" },
+            { nombre: "Lino Beige", hex: "#E6DEC8" },
+            { nombre: "Terciopelo Gris", hex: "#6B7280" },
+            { nombre: "Loneta Arena", hex: "#C8B89E" }
         ];
 
         const DEFAULT_CATALOG = {
@@ -734,14 +669,11 @@
                 items: [
                     {
                         nombre: "Cocina Isla Encino Natural",
-                        imagen: "https://images.unsplash.com/photo-1556909211-36987daf7b4d?auto=format&fit=crop&q=80&w=1000",
                         descripcion: "Isla central espaciosa con cajoneras de cierre suave, alacenas superiores al techo y repisas integradas.",
-                        combinaciones: [],
-                        colores: [
-                            { nombre: "Encino Natural", hex: "#D2B48C", imagen: "https://images.unsplash.com/photo-1556909211-36987daf7b4d?auto=format&fit=crop&q=80&w=1000" },
-                            { nombre: "Nogal Oscuro", hex: "#4A2E1B", imagen: "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&q=80&w=1000" }
-                        ],
-                        telas: []
+                        variantes: [
+                            { madera: "Encino Natural", tela: "", imagen: "https://images.unsplash.com/photo-1556909211-36987daf7b4d?auto=format&fit=crop&q=80&w=1000" },
+                            { madera: "Nogal Oscuro", tela: "", imagen: "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&q=80&w=1000" }
+                        ]
                     }
                 ]
             },
@@ -754,45 +686,26 @@
                 items: [
                     {
                         nombre: "Vestidor Abierto Roble Claro",
-                        imagen: "https://www.elmueble.com/medio/2021/04/14/00490845_0aaeb1e0_2000x1196.jpg",
                         descripcion: "Vestidor tipo Walk-in con zapateras inclinadas extraíbles, maleteros dobles y tubos colgadores de aluminio.",
-                        combinaciones: [],
-                        colores: [
-                            { nombre: "Encino Natural", hex: "#D2B48C", imagen: "https://www.elmueble.com/medio/2021/04/14/00490845_0aaeb1e0_2000x1196.jpg" }
-                        ],
-                        telas: []
+                        variantes: [
+                            { madera: "Encino Natural", tela: "", imagen: "https://www.elmueble.com/medio/2021/04/14/00490845_0aaeb1e0_2000x1196.jpg" }
+                        ]
                     }
                 ]
             },
             salas: {
-                title: "Sillones y Salas",
-                badge: "Sillones y Salas",
-                formTipo: "Sala / Sillón",
+                title: "Centros de Entretenimiento",
+                badge: "Salas y TV",
+                formTipo: "Sala / Centro de Entretenimiento",
                 coverImage: "https://oechsle.vteximg.com.br/arquivos/ids/18161186-800-800/2597445_1.jpg?v=638536518720500000",
-                description: "Sillones tapizados, estructuras en madera y centros de entretenimiento hechos a la medida.",
+                description: "Paneles flotantes, lambrines, repisas y consolas para pantallas y salas de estar.",
                 items: [
                     {
-                        nombre: "Sillón Modular Tapizado",
-                        imagen: "https://oechsle.vteximg.com.br/arquivos/ids/18161186-800-800/2597445_1.jpg?v=638536518720500000",
-                        descripcion: "Estructura en madera con tapicería de alta resistencia y combinación definida de madera y tela.",
-                        combinaciones: [
-                            {
-                                madera: "Caoba Clásica",
-                                maderaHex: "#6A2B28",
-                                tela: "Lino Natural",
-                                telaHex: "#D8CFC2",
-                                imagen: "https://oechsle.vteximg.com.br/arquivos/ids/18161186-800-800/2597445_1.jpg?v=638536518720500000"
-                            },
-                            {
-                                madera: "Nogal Oscuro",
-                                maderaHex: "#4A2E1B",
-                                tela: "Suede Chocolate",
-                                telaHex: "#5C4033",
-                                imagen: "https://www.elmueble.com/medio/2020/10/07/00517094_d4158770_1200x1500.jpg"
-                            }
-                        ],
-                        colores: [],
-                        telas: []
+                        nombre: "Panel Flotante Lambrin Encino",
+                        descripcion: "Pared decorativa en listones verticales de madera con consola inferior suspendida para aparatos.",
+                        variantes: [
+                            { madera: "Encino Natural", tela: "", imagen: "https://oechsle.vteximg.com.br/arquivos/ids/18161186-800-800/2597445_1.jpg?v=638536518720500000" }
+                        ]
                     }
                 ]
             },
@@ -801,115 +714,140 @@
                 badge: "Comedores y Mesas",
                 formTipo: "Comedor / Mesa",
                 coverImage: "https://www.elmueble.com/medio/2020/10/07/00517094_d4158770_1200x1500.jpg",
-                description: "Comedores con cubierta en madera y sillas tapizadas en tela a la medida.",
+                description: "Mesas robustas cuadradas, rectangulares y redondas con sillas artesanales a juego.",
                 items: [
                     {
-                        nombre: "Comedor 6 Sillas Madera y Tela",
-                        imagen: "https://www.elmueble.com/medio/2020/10/07/00517094_d4158770_1200x1500.jpg",
-                        descripcion: "Mesa con cubierta de madera y sillas tapizadas mostradas en una sola vista con ambos materiales especificados.",
-                        combinaciones: [
-                            {
-                                madera: "Caoba Clásica",
-                                maderaHex: "#6A2B28",
-                                tela: "Terciopelo Gris",
-                                telaHex: "#7A8288",
-                                imagen: "https://www.elmueble.com/medio/2020/10/07/00517094_d4158770_1200x1500.jpg"
-                            }
-                        ],
-                        colores: [],
-                        telas: []
+                        nombre: "Comedor Sólido 8 Personas",
+                        descripcion: "Mesa robusta de cubierta gruesa con 8 sillas ergonómicas tapizadas en tela repelente a líquidos.",
+                        variantes: [
+                            { madera: "Encino Natural", tela: "Mezclilla Azul", imagen: "https://www.elmueble.com/medio/2020/10/07/00517094_d4158770_1200x1500.jpg" },
+                            { madera: "Nogal Oscuro", tela: "Lino Beige", imagen: "https://images.unsplash.com/photo-1617806118233-18e1de247200?auto=format&fit=crop&q=80&w=1000" }
+                        ]
                     }
                 ]
             }
         };
 
         function loadState() {
-            let colors = JSON.parse(JSON.stringify(DEFAULT_COLORS));
-            let fabrics = JSON.parse(JSON.stringify(DEFAULT_FABRICS));
-            let catalog = JSON.parse(JSON.stringify(DEFAULT_CATALOG));
-
+            const fallback = {
+                woods: JSON.parse(JSON.stringify(DEFAULT_WOODS)),
+                fabrics: JSON.parse(JSON.stringify(DEFAULT_FABRICS)),
+                catalog: JSON.parse(JSON.stringify(DEFAULT_CATALOG))
+            };
             try {
-                const sc = JSON.parse(localStorage.getItem(STORAGE_KEY_COLORS));
-                if (Array.isArray(sc) && sc.length > 0) colors = sc;
+                const raw = JSON.parse(localStorage.getItem(STORAGE_KEY_STATE));
+                if (raw && raw.catalog && Object.keys(raw.catalog).length > 0) {
+                    return {
+                        woods: Array.isArray(raw.woods) && raw.woods.length ? raw.woods : fallback.woods,
+                        fabrics: Array.isArray(raw.fabrics) ? raw.fabrics : fallback.fabrics,
+                        catalog: raw.catalog
+                    };
+                }
             } catch (_) {}
-
-            try {
-                const sf = JSON.parse(localStorage.getItem(STORAGE_KEY_FABRICS));
-                if (Array.isArray(sf) && sf.length > 0) fabrics = sf;
-            } catch (_) {}
-
-            try {
-                const scat = JSON.parse(localStorage.getItem(STORAGE_KEY_CATALOG));
-                if (scat && typeof scat === "object" && Object.keys(scat).length > 0) catalog = scat;
-            } catch (_) {}
-
-            return { colors, fabrics, catalog };
+            return fallback;
         }
 
         let state = loadState();
         let isOwner = sessionStorage.getItem(STORAGE_KEY_SESSION) === "1";
+
         let currentCategoryKey = "";
         let currentItemIndex = 0;
-        let selectedColor = null;
-        let selectedFabric = null;
-        let selectedCombo = null;
-        let uploadedCatDataUrl = "";
-        let uploadedItemDataUrl = "";
-        let uploadedComboDataUrl = "";
-        let draftCombinations = [];
-        const colorVariantImages = {};
-        const fabricVariantImages = {};
+        let currentVariantIndex = 0;
+
+        let editingCategoryKey = null; // null = nueva categoría
+        let editingItemIndex = null;   // null = nuevo mueble
+        let uploadedCatEditorDataUrl = "";
 
         function saveState() {
-            localStorage.setItem(STORAGE_KEY_COLORS, JSON.stringify(state.colors));
-            localStorage.setItem(STORAGE_KEY_FABRICS, JSON.stringify(state.fabrics));
-            localStorage.setItem(STORAGE_KEY_CATALOG, JSON.stringify(state.catalog));
+            try {
+                localStorage.setItem(STORAGE_KEY_STATE, JSON.stringify(state));
+            } catch (e) {
+                alert("El almacenamiento local del navegador está lleno por imágenes pesadas. Usa enlaces (URL) o borra muebles antiguos.");
+            }
         }
 
         function slugify(str) {
             return str.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "") || ("cat_" + Date.now());
         }
 
+        function formatVariantLabel(v) {
+            if (!v) return "Estándar";
+            const parts = [];
+            if (v.madera) parts.push(v.madera);
+            if (v.tela) parts.push(v.tela);
+            return parts.length > 0 ? parts.join(" + ") : "Estándar";
+        }
+
+        function getHexForMaterial(name) {
+            const w = state.woods.find(x => x.nombre === name);
+            if (w) return w.hex;
+            const f = state.fabrics.find(x => x.nombre === name);
+            if (f) return f.hex;
+            return "#C19A6B";
+        }
+
         function fileToCompressedDataUrl(file, callback) {
             if (!file) return callback("");
             const allowed = ["image/jpeg", "image/png", "image/webp"];
-            if (!allowed.includes(file.type) || file.size > 1024 * 1024) {
-                alert("La imagen debe ser JPG, PNG o WEBP y pesar máximo 1 MB.");
+            if (!allowed.includes(file.type) || file.size > 2 * 1024 * 1024) {
+                alert("La imagen debe ser JPG, PNG o WEBP (máximo 2 MB).");
                 return callback("");
             }
             const reader = new FileReader();
             reader.onload = () => {
                 const img = new Image();
                 img.onload = () => {
-                    const maxW = 1000;
+                    const maxW = 800;
                     let w = img.width, h = img.height;
                     if (w > maxW) { h = Math.round((h * maxW) / w); w = maxW; }
                     const canvas = document.createElement("canvas");
                     canvas.width = w; canvas.height = h;
                     canvas.getContext("2d").drawImage(img, 0, 0, w, h);
-                    callback(canvas.toDataURL("image/jpeg", 0.78));
+                    callback(canvas.toDataURL("image/jpeg", 0.72));
                 };
                 img.src = reader.result;
             };
             reader.readAsDataURL(file);
         }
 
+        function syncOwnerUI() {
+            const toolbar = document.getElementById("owner-toolbar");
+            const badge = document.getElementById("owner-session-badge");
+            if (isOwner) {
+                toolbar.classList.remove("hidden");
+                badge.classList.remove("hidden");
+            } else {
+                toolbar.classList.add("hidden");
+                badge.classList.add("hidden");
+            }
+            renderCatalogAndQuoteSelects();
+        }
+
+        /* ---------------- RENDER CATÁLOGO PRINCIPAL Y SELECTS ---------------- */
         function renderCatalogAndQuoteSelects() {
             const catGrid = document.getElementById("catalog-categories-grid");
             catGrid.innerHTML = "";
 
             Object.entries(state.catalog).forEach(([key, cat]) => {
                 const count = (cat.items || []).length;
-                const cover = cat.coverImage || (cat.items && cat.items[0] && cat.items[0].imagen) || "https://images.unsplash.com/photo-1556909211-36987daf7b4d?auto=format&fit=crop&q=80&w=800";
+                const firstVarImg = cat.items?.[0]?.variantes?.[0]?.imagen || cat.items?.[0]?.imagen;
+                const cover = cat.coverImage || firstVarImg || "https://images.unsplash.com/photo-1556909211-36987daf7b4d?auto=format&fit=crop&q=80&w=800";
+
                 const card = document.createElement("div");
-                card.className = "bg-white rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 card-zoom cursor-pointer group flex flex-col justify-between border border-gray-100";
+                card.className = "bg-white rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 card-zoom cursor-pointer group flex flex-col justify-between border border-gray-100 relative";
                 card.onclick = () => openCategoryModal(key);
+
+                const ownerEditBadge = isOwner
+                    ? `<button type="button" onclick="event.stopPropagation(); openCategoryEditorModal('${key}')" class="absolute top-3 left-3 z-10 bg-madera-texto/90 hover:bg-madera-oscura text-white text-[11px] font-semibold px-2.5 py-1 rounded-lg shadow backdrop-blur-sm">Editar</button>`
+                    : "";
+
                 card.innerHTML = `
+                    ${ownerEditBadge}
                     <div>
                         <div class="h-64 overflow-hidden relative">
                             <img src="${cover}" alt="${cat.title}" class="w-full h-full object-cover transition-transform duration-500">
                             <div class="absolute inset-0 bg-black bg-opacity-25 group-hover:bg-opacity-10 transition-all"></div>
-                            <span class="absolute top-4 right-4 bg-madera-oscura/90 text-white text-xs font-semibold px-3 py-1 rounded-full backdrop-blur-sm">${count} ${count === 1 ? "Modelo" : "Modelos"}</span>
+                            <span class="absolute top-3 right-3 bg-madera-oscura/90 text-white text-xs font-semibold px-3 py-1 rounded-full backdrop-blur-sm">${count} ${count === 1 ? "Modelo" : "Modelos"}</span>
                         </div>
                         <div class="p-6">
                             <h3 class="text-xl font-serif font-bold text-madera-oscura mb-2 group-hover:text-madera-media transition-colors">${cat.title}</h3>
@@ -923,6 +861,20 @@
                 catGrid.appendChild(card);
             });
 
+            // Tarjeta "+" para agregar categoría directo en el catálogo (solo dueños)
+            if (isOwner) {
+                const addCatCard = document.createElement("div");
+                addCatCard.onclick = () => openCategoryEditorModal(null);
+                addCatCard.className = "rounded-xl border-2 border-dashed border-madera-media/70 bg-madera-clara/30 hover:bg-madera-clara/60 transition-all duration-300 cursor-pointer flex flex-col items-center justify-center p-8 min-h-[340px] text-center group";
+                addCatCard.innerHTML = `
+                    <div class="w-16 h-16 rounded-full bg-madera-oscura text-white flex items-center justify-center text-3xl font-light mb-4 group-hover:scale-110 transition-transform shadow-md">+</div>
+                    <h3 class="text-lg font-serif font-bold text-madera-oscura">Agregar Categoría</h3>
+                    <p class="text-xs text-gray-600 mt-1">Crear una nueva sección en el catálogo</p>
+                `;
+                catGrid.appendChild(addCatCard);
+            }
+
+            // Actualizar Selects del Formulario de Cotización
             const tipoSelect = document.getElementById("tipoMueble");
             const prevTipo = tipoSelect.value;
             tipoSelect.innerHTML = '<option value="" selected disabled>Selecciona un tipo de mueble...</option>';
@@ -938,37 +890,30 @@
 
             const matSelect = document.getElementById("material");
             const prevMat = matSelect.value;
-            matSelect.innerHTML = '<option value="" selected disabled>Selecciona material, tono o tela...</option>';
-
-            const optGroupMadera = document.createElement("optgroup");
-            optGroupMadera.label = "Tonos de Madera";
-            state.colors.forEach(c => {
+            matSelect.innerHTML = '<option value="" selected disabled>Selecciona madera o combinación...</option>';
+            state.woods.forEach(w => {
                 const opt = document.createElement("option");
-                opt.value = `Madera: ${c.nombre}`;
-                opt.textContent = `Madera: ${c.nombre}`;
-                optGroupMadera.appendChild(opt);
+                opt.value = w.nombre;
+                opt.textContent = `Madera: ${w.nombre}`;
+                matSelect.appendChild(opt);
             });
-            matSelect.appendChild(optGroupMadera);
-
-            if (state.fabrics.length > 0) {
-                const optGroupTela = document.createElement("optgroup");
-                optGroupTela.label = "Tipos de Tela";
-                state.fabrics.forEach(f => {
-                    const opt = document.createElement("option");
-                    opt.value = `Tela: ${f.nombre}`;
-                    opt.textContent = `Tela: ${f.nombre}`;
-                    optGroupTela.appendChild(opt);
-                });
-                matSelect.appendChild(optGroupTela);
-            }
-
-            if (Array.from(matSelect.options).some(o => o.value === prevMat)) {
+            state.fabrics.forEach(f => {
+                const opt = document.createElement("option");
+                opt.value = f.nombre;
+                opt.textContent = `Tela: ${f.nombre}`;
+                matSelect.appendChild(opt);
+            });
+            if (prevMat) {
+                if (!Array.from(matSelect.options).some(o => o.value === prevMat)) {
+                    const customOpt = document.createElement("option");
+                    customOpt.value = prevMat;
+                    customOpt.textContent = prevMat;
+                    matSelect.appendChild(customOpt);
+                }
                 matSelect.value = prevMat;
             }
 
-            const modeloSelect = document.getElementById("modeloReferencia");
-            const prevModelo = modeloSelect.value;
-            populateModeloSelect(tipoSelect.value, prevModelo);
+            populateModeloSelect(tipoSelect.value, document.getElementById("modeloReferencia").value);
         }
 
         function populateModeloSelect(tipoSeleccionado = "", modeloPreseleccionado = "") {
@@ -986,40 +931,74 @@
             }
         }
 
+        /* ---------------- MODAL 1: DENTRO DE UNA CATEGORÍA ---------------- */
         function openCategoryModal(categoryKey) {
             currentCategoryKey = categoryKey;
             const data = state.catalog[categoryKey];
             if (!data) return;
 
             document.getElementById("category-modal-title").textContent = data.title;
+            const editCatBtn = document.getElementById("btn-edit-current-category");
+            if (isOwner) editCatBtn.classList.remove("hidden");
+            else editCatBtn.classList.add("hidden");
+
             const container = document.getElementById("category-items-container");
             container.innerHTML = "";
 
-            if (!data.items || data.items.length === 0) {
+            // Tarjeta "+" exclusiva para dueños dentro de la categoría
+            if (isOwner) {
+                const addCard = document.createElement("div");
+                addCard.onclick = () => openItemEditorModal(categoryKey, null);
+                addCard.className = "rounded-xl border-2 border-dashed border-madera-media bg-madera-clara/30 hover:bg-madera-clara/70 transition-all duration-300 cursor-pointer flex flex-col items-center justify-center p-6 min-h-[270px] text-center group";
+                addCard.innerHTML = `
+                    <div class="w-14 h-14 rounded-full bg-madera-oscura text-white flex items-center justify-center text-3xl font-light mb-3 group-hover:scale-110 transition-transform shadow">+</div>
+                    <h4 class="font-serif font-bold text-base text-madera-oscura">Agregar Mueble</h4>
+                    <p class="text-xs text-gray-600 mt-1">Subir imagen y elegir madera / tela</p>
+                `;
+                container.appendChild(addCard);
+            }
+
+            if ((!data.items || data.items.length === 0) && !isOwner) {
                 container.innerHTML = '<p class="text-sm text-gray-500 col-span-full text-center py-8">Próximamente se agregarán modelos en esta categoría.</p>';
             } else {
-                data.items.forEach((item, index) => {
-                    const initialImg = (item.combinaciones && item.combinaciones.length > 0 && item.combinaciones[0].imagen) || item.imagen;
+                (data.items || []).forEach((item, index) => {
+                    const variants = getNormalizedVariants(item);
+                    const mainImg = variants[0]?.imagen || "";
+                    const variantsBadge = variants.length > 1
+                        ? `<span class="absolute bottom-2 left-2 bg-madera-oscura/90 text-madera-clara text-[10px] font-semibold px-2 py-0.5 rounded backdrop-blur-sm">${variants.length} variantes</span>`
+                        : `<span class="absolute bottom-2 left-2 bg-black/65 text-white text-[10px] px-2 py-0.5 rounded backdrop-blur-sm">${formatVariantLabel(variants[0])}</span>`;
+
+                    const ownerActions = isOwner
+                        ? `<div class="flex gap-1.5 px-4 pb-3 pt-1 border-t border-gray-100 bg-gray-50/70">
+                               <button type="button" onclick="event.stopPropagation(); openItemEditorModal('${categoryKey}', ${index})" class="flex-1 py-1.5 text-xs font-semibold rounded bg-madera-clara text-madera-oscura hover:bg-madera-media hover:text-white transition">Editar</button>
+                               <button type="button" onclick="event.stopPropagation(); quickDeleteItem('${categoryKey}', ${index})" class="px-2.5 py-1.5 text-xs font-semibold rounded bg-red-50 text-red-600 hover:bg-red-600 hover:text-white transition">Eliminar</button>
+                           </div>`
+                        : "";
+
                     const itemCard = document.createElement("div");
                     itemCard.className = "bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 border border-gray-200 flex flex-col justify-between cursor-pointer group";
                     itemCard.onclick = () => openProductDetail(categoryKey, index);
                     itemCard.innerHTML = `
                         <div>
                             <div class="h-44 overflow-hidden relative">
-                                <img src="${initialImg}" alt="${item.nombre}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                <img src="${mainImg}" alt="${item.nombre}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                                 <span class="absolute top-2 right-2 bg-black/60 text-white text-[10px] font-semibold px-2 py-0.5 rounded backdrop-blur-sm">
-                                    Haz clic para ampliar
+                                    Ampliar
                                 </span>
+                                ${variantsBadge}
                             </div>
                             <div class="p-4">
                                 <h4 class="font-serif font-bold text-base text-madera-oscura group-hover:text-madera-media transition-colors mb-1">${item.nombre}</h4>
                                 <p class="text-xs text-gray-600 line-clamp-2">${item.descripcion}</p>
                             </div>
                         </div>
-                        <div class="p-4 pt-0 text-right">
-                            <span class="text-[11px] font-bold text-madera-media tracking-wide uppercase inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-                                Ver Detalle &rarr;
-                            </span>
+                        <div>
+                            <div class="px-4 pb-3 pt-0 text-right">
+                                <span class="text-[11px] font-bold text-madera-media tracking-wide uppercase inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                                    Ver Detalle &rarr;
+                                </span>
+                            </div>
+                            ${ownerActions}
                         </div>
                     `;
                     container.appendChild(itemCard);
@@ -1039,137 +1018,63 @@
             document.body.style.overflow = "";
         }
 
-        function updateDetailPreviewImage(item, variantLabel, variantImage) {
-            const detailImg = document.getElementById("detail-image");
-            const captionEl = document.getElementById("detail-variant-caption");
-            detailImg.src = variantImage || item.imagen;
-            captionEl.textContent = variantLabel || "Vista de referencia";
+        function getNormalizedVariants(item) {
+            if (Array.isArray(item.variantes) && item.variantes.length > 0) {
+                return item.variantes;
+            }
+            return [{
+                madera: item.colores?.[0]?.nombre || "Encino Natural",
+                tela: "",
+                imagen: item.imagen || ""
+            }];
         }
 
+        /* ---------------- MODAL 2: VISTA DEL MUEBLE EN GRANDE Y VARIANTES ---------------- */
         function openProductDetail(categoryKey, index) {
             currentCategoryKey = categoryKey;
             currentItemIndex = index;
+            currentVariantIndex = 0;
+
             const item = state.catalog[categoryKey].items[index];
+            const variants = getNormalizedVariants(item);
 
             document.getElementById("detail-category-badge").textContent = state.catalog[categoryKey].badge || state.catalog[categoryKey].title;
             document.getElementById("detail-title").textContent = item.nombre;
             document.getElementById("detail-description").textContent = item.descripcion;
 
-            const combosSection = document.getElementById("detail-combos-section");
-            const combosListEl = document.getElementById("combo-buttons-list");
-            const comboSpecEl = document.getElementById("selected-combo-spec");
-            const colorSection = document.getElementById("detail-color-section");
-            const fabricSection = document.getElementById("detail-fabric-section");
+            const detailEditBtn = document.getElementById("detail-owner-edit-btn");
+            if (isOwner) detailEditBtn.classList.remove("hidden");
+            else detailEditBtn.classList.add("hidden");
 
-            const combos = Array.isArray(item.combinaciones) ? item.combinaciones : [];
+            const buttonsContainer = document.getElementById("variant-buttons-container");
+            buttonsContainer.innerHTML = "";
 
-            if (combos.length > 0) {
-                combosSection.classList.remove("hidden");
-                colorSection.classList.add("hidden");
-                fabricSection.classList.add("hidden");
-                combosListEl.innerHTML = "";
-                selectedColor = null;
-                selectedFabric = null;
+            const applyVariant = (vIdx) => {
+                currentVariantIndex = vIdx;
+                const v = variants[vIdx];
+                document.getElementById("detail-image").src = v.imagen;
+                document.getElementById("selected-variant-label").textContent = formatVariantLabel(v);
 
-                const applyCombo = (combo, btnEl) => {
-                    selectedCombo = combo;
-                    Array.from(combosListEl.children).forEach(b => {
-                        b.className = "px-3 py-1.5 rounded-lg border border-gray-300 bg-gray-50 text-madera-texto text-xs font-medium transition";
-                    });
-                    if (btnEl) {
-                        btnEl.className = "px-3 py-1.5 rounded-lg border-2 border-madera-oscura bg-madera-clara text-madera-oscura text-xs font-bold shadow-sm transition";
+                Array.from(buttonsContainer.children).forEach((btn, idx) => {
+                    if (idx === vIdx) {
+                        btn.className = "px-3 py-2 rounded-lg text-xs font-semibold bg-madera-oscura text-white border border-madera-oscura shadow-sm flex items-center gap-2 transition";
+                    } else {
+                        btn.className = "px-3 py-2 rounded-lg text-xs font-medium bg-gray-100 text-madera-texto border border-gray-300 hover:bg-madera-clara flex items-center gap-2 transition";
                     }
-                    comboSpecEl.innerHTML = `
-                        <p class="font-bold text-madera-oscura">Especificación de materiales:</p>
-                        <p>• <strong>Madera:</strong> ${combo.madera}</p>
-                        <p>• <strong>Tela:</strong> ${combo.tela}</p>
-                    `;
-                    updateDetailPreviewImage(item, `${combo.madera} + ${combo.tela}`, combo.imagen);
-                };
-
-                combos.forEach((combo, idx) => {
-                    const btn = document.createElement("button");
-                    btn.type = "button";
-                    btn.textContent = `${combo.madera} + ${combo.tela}`;
-                    btn.onclick = () => applyCombo(combo, btn);
-                    combosListEl.appendChild(btn);
-                    if (idx === 0) applyCombo(combo, btn);
                 });
-            } else {
-                combosSection.classList.add("hidden");
-                colorSection.classList.remove("hidden");
-                selectedCombo = null;
+            };
 
-                const colorsContainer = document.getElementById("color-swatches");
-                colorsContainer.innerHTML = "";
-                const palette = (item.colores && item.colores.length > 0) ? item.colores : state.colors;
-                selectedColor = palette[0] || { nombre: "Encino Natural", hex: "#D2B48C", imagen: item.imagen };
-                document.getElementById("selected-color-name").textContent = selectedColor.nombre;
+            variants.forEach((v, idx) => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                const woodDot = v.madera ? `<span class="w-3 h-3 rounded-full border border-white/60 flex-shrink-0" style="background:${getHexForMaterial(v.madera)}"></span>` : "";
+                const fabricDot = v.tela ? `<span class="w-3 h-3 rounded-full border border-white/60 flex-shrink-0" style="background:${getHexForMaterial(v.tela)}"></span>` : "";
+                btn.innerHTML = `${woodDot}${fabricDot}<span>${formatVariantLabel(v)}</span>`;
+                btn.onclick = () => applyVariant(idx);
+                buttonsContainer.appendChild(btn);
+            });
 
-                palette.forEach((color, idx) => {
-                    const isActive = idx === 0;
-                    const swatch = document.createElement("button");
-                    swatch.type = "button";
-                    swatch.className = `w-8 h-8 rounded-full border-2 transition-transform transform hover:scale-110 flex items-center justify-center ${isActive ? "ring-2 ring-madera-media ring-offset-2 border-white scale-110" : "border-gray-300"}`;
-                    swatch.style.backgroundColor = color.hex;
-                    swatch.title = `${color.nombre} (Madera)`;
-
-                    swatch.onclick = () => {
-                        Array.from(colorsContainer.children).forEach(child => {
-                            child.classList.remove("ring-2", "ring-madera-media", "ring-offset-2", "border-white", "scale-110");
-                            child.classList.add("border-gray-300");
-                        });
-                        swatch.classList.add("ring-2", "ring-madera-media", "ring-offset-2", "border-white", "scale-110");
-                        swatch.classList.remove("border-gray-300");
-
-                        selectedColor = color;
-                        document.getElementById("selected-color-name").textContent = color.nombre;
-                        updateDetailPreviewImage(item, `Madera ${color.nombre}`, color.imagen);
-                    };
-
-                    colorsContainer.appendChild(swatch);
-                });
-
-                const fabricsContainer = document.getElementById("fabric-swatches");
-                fabricsContainer.innerHTML = "";
-                const fabricsList = Array.isArray(item.telas) ? item.telas : [];
-
-                if (fabricsList.length > 0) {
-                    fabricSection.classList.remove("hidden");
-                    selectedFabric = fabricsList[0];
-                    document.getElementById("selected-fabric-name").textContent = selectedFabric.nombre;
-
-                    fabricsList.forEach((fabric, idx) => {
-                        const isActive = idx === 0;
-                        const fSwatch = document.createElement("button");
-                        fSwatch.type = "button";
-                        fSwatch.className = `w-8 h-8 rounded-lg border-2 transition-transform transform hover:scale-110 flex items-center justify-center ${isActive ? "ring-2 ring-madera-oscura ring-offset-2 border-white scale-110" : "border-gray-300"}`;
-                        fSwatch.style.backgroundColor = fabric.hex;
-                        fSwatch.title = `${fabric.nombre} (Tela)`;
-
-                        fSwatch.onclick = () => {
-                            Array.from(fabricsContainer.children).forEach(child => {
-                                child.classList.remove("ring-2", "ring-madera-oscura", "ring-offset-2", "border-white", "scale-110");
-                                child.classList.add("border-gray-300");
-                            });
-                            fSwatch.classList.add("ring-2", "ring-madera-oscura", "ring-offset-2", "border-white", "scale-110");
-                            fSwatch.classList.remove("border-gray-300");
-
-                            selectedFabric = fabric;
-                            document.getElementById("selected-fabric-name").textContent = fabric.nombre;
-                            updateDetailPreviewImage(item, `Tela ${fabric.nombre}`, fabric.imagen);
-                        };
-
-                        fabricsContainer.appendChild(fSwatch);
-                    });
-                } else {
-                    selectedFabric = null;
-                    document.getElementById("selected-fabric-name").textContent = "No aplica";
-                    fabricSection.classList.add("hidden");
-                }
-
-                updateDetailPreviewImage(item, selectedColor ? `Madera ${selectedColor.nombre}` : "", selectedColor && selectedColor.imagen);
-            }
+            applyVariant(0);
 
             const detailModal = document.getElementById("product-detail-modal");
             detailModal.classList.remove("hidden");
@@ -1182,9 +1087,17 @@
             detailModal.classList.remove("flex");
         }
 
+        function openItemEditorFromDetail() {
+            closeProductDetailModal();
+            openItemEditorModal(currentCategoryKey, currentItemIndex);
+        }
+
         function quoteCurrentDetailProduct() {
             const catData = state.catalog[currentCategoryKey];
             const item = catData.items[currentItemIndex];
+            const variants = getNormalizedVariants(item);
+            const activeVariant = variants[currentVariantIndex] || variants[0];
+            const comboLabel = formatVariantLabel(activeVariant);
 
             closeProductDetailModal();
             closeCategoryModal();
@@ -1195,272 +1108,257 @@
             document.getElementById("error-tipoMueble").classList.add("hidden");
             populateModeloSelect(tipoVal, item.nombre);
 
-            const matSelect = document.getElementById("material");
-            const aclaracionesEl = document.getElementById("aclaraciones");
-
-            if (selectedCombo) {
-                const maderaOpt = `Madera: ${selectedCombo.madera}`;
-                if (Array.from(matSelect.options).some(o => o.value === maderaOpt)) {
-                    matSelect.value = maderaOpt;
-                    document.getElementById("error-material").classList.add("hidden");
+            if (comboLabel) {
+                const matSelect = document.getElementById("material");
+                if (!Array.from(matSelect.options).some(o => o.value === comboLabel)) {
+                    const opt = document.createElement("option");
+                    opt.value = comboLabel;
+                    opt.textContent = comboLabel;
+                    matSelect.appendChild(opt);
                 }
-                if (!aclaracionesEl.value.trim()) {
-                    aclaracionesEl.value = `Combinación elegida: Madera ${selectedCombo.madera} + Tela ${selectedCombo.tela}`;
-                }
-            } else {
-                const colorName = selectedColor ? `Madera: ${selectedColor.nombre}` : "";
-                const fabricName = selectedFabric ? `Tela: ${selectedFabric.nombre}` : "";
-                const chosenMaterial = fabricName || colorName;
-                if (chosenMaterial && Array.from(matSelect.options).some(o => o.value === chosenMaterial)) {
-                    matSelect.value = chosenMaterial;
-                    document.getElementById("error-material").classList.add("hidden");
-                }
-                const partes = [colorName, fabricName].filter(Boolean);
-                if (partes.length > 0 && !aclaracionesEl.value.trim()) {
-                    aclaracionesEl.value = `Materiales seleccionados: ${partes.join(" | ")}`;
-                }
+                matSelect.value = comboLabel;
+                document.getElementById("error-material").classList.add("hidden");
             }
 
             document.getElementById("contacto").scrollIntoView({ behavior: "smooth" });
         }
 
-        function renderComboBuilder() {
-            const maderaSel = document.getElementById("combo-madera-select");
-            const telaSel = document.getElementById("combo-tela-select");
-            const prevMadera = maderaSel.value;
-            const prevTela = telaSel.value;
+        /* ---------------- EDITOR DE MUEBLES Y VARIANTES (DUEÑOS) ---------------- */
+        function openItemEditorModal(categoryKey, itemIndex = null) {
+            currentCategoryKey = categoryKey;
+            editingItemIndex = itemIndex;
 
-            maderaSel.innerHTML = "";
-            state.colors.forEach((c, idx) => {
-                const opt = document.createElement("option");
-                opt.value = String(idx);
-                opt.textContent = c.nombre;
-                maderaSel.appendChild(opt);
-            });
-            if (prevMadera && state.colors[Number(prevMadera)]) maderaSel.value = prevMadera;
+            const cat = state.catalog[categoryKey];
+            const isEdit = itemIndex !== null && cat.items[itemIndex];
 
-            telaSel.innerHTML = "";
-            state.fabrics.forEach((f, idx) => {
-                const opt = document.createElement("option");
-                opt.value = String(idx);
-                opt.textContent = f.nombre;
-                telaSel.appendChild(opt);
-            });
-            if (prevTela && state.fabrics[Number(prevTela)]) telaSel.value = prevTela;
+            document.getElementById("item-editor-modal-title").textContent = isEdit ? "Editar Mueble" : "Nuevo Mueble";
+            document.getElementById("item-editor-category-label").textContent = `Categoría: ${cat.title}`;
 
-            const draftList = document.getElementById("draft-combinations-list");
-            draftList.innerHTML = "";
-            draftCombinations.forEach((cmb, idx) => {
-                const card = document.createElement("div");
-                card.className = "p-3 rounded-xl border border-madera-media/40 bg-white flex items-center gap-3";
-                card.innerHTML = `
-                    <img src="${cmb.imagen}" alt="${cmb.madera} + ${cmb.tela}" class="w-14 h-14 object-cover rounded-lg flex-shrink-0 border border-gray-200">
-                    <div class="min-w-0 flex-1">
-                        <p class="text-xs font-bold text-madera-oscura truncate">${cmb.madera} + ${cmb.tela}</p>
-                        <p class="text-[11px] text-gray-500">1 imagen · 2 materiales</p>
-                    </div>
-                    <button type="button" class="text-xs font-bold text-red-600 hover:text-red-800 px-1.5">&times;</button>
-                `;
-                card.querySelector("button").onclick = () => {
-                    draftCombinations.splice(idx, 1);
-                    renderComboBuilder();
-                };
-                draftList.appendChild(card);
-            });
-        }
+            const delBtn = document.getElementById("btn-delete-item-inside-editor");
+            if (isEdit) delBtn.classList.remove("hidden");
+            else delBtn.classList.add("hidden");
 
-        function renderVariantBuilders() {
-            renderComboBuilder();
+            const variantsContainer = document.getElementById("editor-variants-list");
+            variantsContainer.innerHTML = "";
 
-            const colorsBuilder = document.getElementById("new-item-colors-builder");
-            colorsBuilder.innerHTML = "";
-
-            state.colors.forEach((c, idx) => {
-                const savedImg = colorVariantImages[idx] || "";
-                const row = document.createElement("div");
-                row.className = "p-3 rounded-xl border border-gray-200 bg-white space-y-2";
-                row.innerHTML = `
-                    <label class="flex items-center gap-2 text-xs font-semibold text-madera-texto cursor-pointer">
-                        <input type="checkbox" value="${idx}" class="color-item-check rounded text-madera-oscura">
-                        <span class="w-4 h-4 rounded-full border border-gray-300 flex-shrink-0" style="background:${c.hex}"></span>
-                        <span>${c.nombre}</span>
-                    </label>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                        <input type="text" data-color-url="${idx}" value="${savedImg.startsWith("data:") ? "Imagen cargada" : savedImg}" placeholder="URL foto para ${c.nombre}" class="px-2.5 py-1.5 rounded-lg border border-gray-300 text-xs bg-gray-50 focus:bg-white">
-                        <input type="file" data-color-file="${idx}" accept="image/jpeg,image/png,image/webp" class="text-[11px] text-gray-600">
-                    </div>
-                `;
-                row.querySelector(`[data-color-url="${idx}"]`).addEventListener("input", (e) => {
-                    colorVariantImages[idx] = e.target.value.trim();
-                });
-                row.querySelector(`[data-color-file="${idx}"]`).addEventListener("change", (e) => {
-                    fileToCompressedDataUrl(e.target.files[0], (dataUrl) => {
-                        if (dataUrl) {
-                            colorVariantImages[idx] = dataUrl;
-                            row.querySelector(`[data-color-url="${idx}"]`).value = "Imagen cargada desde equipo";
-                        }
-                    });
-                });
-                colorsBuilder.appendChild(row);
-            });
-
-            const fabricsBuilder = document.getElementById("new-item-fabrics-builder");
-            fabricsBuilder.innerHTML = "";
-
-            state.fabrics.forEach((f, idx) => {
-                const savedImg = fabricVariantImages[idx] || "";
-                const row = document.createElement("div");
-                row.className = "p-3 rounded-xl border border-gray-200 bg-white space-y-2";
-                row.innerHTML = `
-                    <label class="flex items-center gap-2 text-xs font-semibold text-madera-texto cursor-pointer">
-                        <input type="checkbox" value="${idx}" class="fabric-item-check rounded text-madera-oscura">
-                        <span class="w-4 h-4 rounded border border-gray-300 flex-shrink-0" style="background:${f.hex}"></span>
-                        <span>${f.nombre}</span>
-                    </label>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                        <input type="text" data-fabric-url="${idx}" value="${savedImg.startsWith("data:") ? "Imagen cargada" : savedImg}" placeholder="URL foto para ${f.nombre}" class="px-2.5 py-1.5 rounded-lg border border-gray-300 text-xs bg-gray-50 focus:bg-white">
-                        <input type="file" data-fabric-file="${idx}" accept="image/jpeg,image/png,image/webp" class="text-[11px] text-gray-600">
-                    </div>
-                `;
-                row.querySelector(`[data-fabric-url="${idx}"]`).addEventListener("input", (e) => {
-                    fabricVariantImages[idx] = e.target.value.trim();
-                });
-                row.querySelector(`[data-fabric-file="${idx}"]`).addEventListener("change", (e) => {
-                    fileToCompressedDataUrl(e.target.files[0], (dataUrl) => {
-                        if (dataUrl) {
-                            fabricVariantImages[idx] = dataUrl;
-                            row.querySelector(`[data-fabric-url="${idx}"]`).value = "Imagen cargada desde equipo";
-                        }
-                    });
-                });
-                fabricsBuilder.appendChild(row);
-            });
-        }
-
-        function renderAdminPanel() {
-            const panel = document.getElementById("owner-admin-panel");
-            const badge = document.getElementById("owner-session-badge");
-            if (!isOwner) {
-                panel.classList.add("hidden");
-                badge.classList.add("hidden");
-                return;
+            if (isEdit) {
+                const item = cat.items[itemIndex];
+                document.getElementById("editor-item-name").value = item.nombre;
+                document.getElementById("editor-item-desc").value = item.descripcion;
+                getNormalizedVariants(item).forEach(v => addVariantRow(v));
+            } else {
+                document.getElementById("editor-item-name").value = "";
+                document.getElementById("editor-item-desc").value = "";
+                addVariantRow({ madera: state.woods[0]?.nombre || "", tela: "", imagen: "" });
             }
-            panel.classList.remove("hidden");
-            badge.classList.remove("hidden");
 
-            const colorsList = document.getElementById("admin-colors-list");
-            colorsList.innerHTML = "";
-            state.colors.forEach((c, idx) => {
+            const modal = document.getElementById("item-editor-modal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function closeItemEditorModal() {
+            const modal = document.getElementById("item-editor-modal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        function addVariantRow(variantData = { madera: "", tela: "", imagen: "" }) {
+            const container = document.getElementById("editor-variants-list");
+            const row = document.createElement("div");
+            row.className = "variant-row p-4 rounded-xl border border-gray-200 bg-gray-50 space-y-3 relative";
+
+            const woodOptions = `<option value="">-- Sin madera específica --</option>` +
+                state.woods.map(w => `<option value="${w.nombre}" ${w.nombre === variantData.madera ? "selected" : ""}>${w.nombre}</option>`).join("");
+
+            const fabricOptions = `<option value="">-- Sin tela / No aplica --</option>` +
+                state.fabrics.map(f => `<option value="${f.nombre}" ${f.nombre === variantData.tela ? "selected" : ""}>${f.nombre}</option>`).join("");
+
+            row.innerHTML = `
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold text-madera-oscura variant-number-label">Variante</span>
+                    <button type="button" class="btn-remove-variant text-xs text-red-600 hover:underline font-medium">Quitar variante</button>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-[11px] font-medium text-gray-700 mb-1">Madera</label>
+                        <select class="var-wood w-full px-3 py-2 rounded-lg border border-gray-300 text-xs bg-white">${woodOptions}</select>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-medium text-gray-700 mb-1">Tela (Opcional)</label>
+                        <select class="var-fabric w-full px-3 py-2 rounded-lg border border-gray-300 text-xs bg-white">${fabricOptions}</select>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-center">
+                    <div class="sm:col-span-2 space-y-1.5">
+                        <label class="block text-[11px] font-medium text-gray-700">Imagen de esta combinación (URL o archivo) *</label>
+                        <input type="text" class="var-img-url w-full px-3 py-1.5 rounded-lg border border-gray-300 text-xs bg-white" placeholder="https://..." value="${variantData.imagen || ""}">
+                        <input type="file" accept="image/jpeg,image/png,image/webp" class="var-img-file text-[11px] text-gray-600">
+                    </div>
+                    <div class="h-20 bg-gray-200 rounded-lg overflow-hidden border border-gray-300 flex items-center justify-center">
+                        <img src="${variantData.imagen || ""}" class="var-preview w-full h-full object-cover ${variantData.imagen ? "" : "hidden"}" alt="Vista previa">
+                        <span class="var-preview-placeholder text-[10px] text-gray-500 ${variantData.imagen ? "hidden" : ""}">Sin imagen</span>
+                    </div>
+                </div>
+            `;
+
+            const urlInput = row.querySelector(".var-img-url");
+            const fileInput = row.querySelector(".var-img-file");
+            const previewImg = row.querySelector(".var-preview");
+            const placeholder = row.querySelector(".var-preview-placeholder");
+
+            const updatePreview = (src) => {
+                if (src) {
+                    previewImg.src = src;
+                    previewImg.classList.remove("hidden");
+                    placeholder.classList.add("hidden");
+                } else {
+                    previewImg.classList.add("hidden");
+                    placeholder.classList.remove("hidden");
+                }
+            };
+
+            urlInput.addEventListener("input", () => updatePreview(urlInput.value.trim()));
+            fileInput.addEventListener("change", (e) => {
+                fileToCompressedDataUrl(e.target.files[0], (dataUrl) => {
+                    if (dataUrl) {
+                        urlInput.value = dataUrl;
+                        updatePreview(dataUrl);
+                    }
+                });
+            });
+
+            row.querySelector(".btn-remove-variant").onclick = () => {
+                if (container.children.length <= 1) {
+                    return alert("El mueble debe tener al menos una variante con imagen.");
+                }
+                row.remove();
+                refreshVariantNumbers();
+            };
+
+            container.appendChild(row);
+            refreshVariantNumbers();
+        }
+
+        function refreshVariantNumbers() {
+            document.querySelectorAll("#editor-variants-list .variant-row").forEach((r, i) => {
+                r.querySelector(".variant-number-label").textContent = `Combinación / Variante #${i + 1}`;
+            });
+        }
+
+        function quickDeleteItem(catKey, idx) {
+            if (!confirm("¿Eliminar este mueble de la categoría?")) return;
+            state.catalog[catKey].items.splice(idx, 1);
+            saveState();
+            renderCatalogAndQuoteSelects();
+            openCategoryModal(catKey);
+        }
+
+        function deleteEditingItem() {
+            if (editingItemIndex === null) return;
+            if (!confirm("¿Seguro que deseas eliminar este mueble?")) return;
+            state.catalog[currentCategoryKey].items.splice(editingItemIndex, 1);
+            saveState();
+            closeItemEditorModal();
+            renderCatalogAndQuoteSelects();
+            openCategoryModal(currentCategoryKey);
+        }
+
+        /* ---------------- EDITOR DE CATEGORÍAS (DUEÑOS) ---------------- */
+        function openCategoryEditorModal(catKey = null) {
+            editingCategoryKey = catKey;
+            uploadedCatEditorDataUrl = "";
+            const isEdit = Boolean(catKey && state.catalog[catKey]);
+
+            document.getElementById("cat-editor-title").textContent = isEdit ? "Editar Categoría" : "Nueva Categoría";
+            const delBtn = document.getElementById("btn-delete-cat-editor");
+            if (isEdit) delBtn.classList.remove("hidden");
+            else delBtn.classList.add("hidden");
+
+            if (isEdit) {
+                const cat = state.catalog[catKey];
+                document.getElementById("cat-edit-title").value = cat.title;
+                document.getElementById("cat-edit-formtipo").value = cat.formTipo || cat.title;
+                document.getElementById("cat-edit-desc").value = cat.description || "";
+                document.getElementById("cat-edit-image").value = cat.coverImage || "";
+            } else {
+                document.getElementById("category-editor-form").reset();
+            }
+
+            const modal = document.getElementById("category-editor-modal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function closeCategoryEditorModal() {
+            const modal = document.getElementById("category-editor-modal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        function deleteEditingCategory() {
+            if (!editingCategoryKey) return;
+            if (Object.keys(state.catalog).length <= 1) return alert("Debe existir al menos una categoría.");
+            if (!confirm("¿Eliminar esta categoría y todos sus muebles?")) return;
+            delete state.catalog[editingCategoryKey];
+            saveState();
+            closeCategoryEditorModal();
+            closeCategoryModal();
+            renderCatalogAndQuoteSelects();
+        }
+
+        /* ---------------- MODAL DE MADERAS Y TELAS (DUEÑOS) ---------------- */
+        function openMaterialsModal() {
+            renderMaterialsLists();
+            const modal = document.getElementById("materials-modal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function closeMaterialsModal() {
+            const modal = document.getElementById("materials-modal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        function renderMaterialsLists() {
+            const woodsList = document.getElementById("woods-list");
+            woodsList.innerHTML = "";
+            state.woods.forEach((w, idx) => {
                 const pill = document.createElement("div");
-                pill.className = "inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-madera-media/40 bg-madera-clara/40 text-xs font-medium text-madera-texto";
+                pill.className = "inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-gray-200 bg-gray-50 text-xs font-medium";
                 pill.innerHTML = `
-                    <span class="w-4 h-4 rounded-full border border-madera-oscura/30" style="background:${c.hex}"></span>
-                    <span>${c.nombre}</span>
-                    <button type="button" class="text-red-700 hover:text-red-900 font-bold ml-1" title="Eliminar tono">&times;</button>
+                    <span class="w-3.5 h-3.5 rounded-full border border-gray-300" style="background:${w.hex}"></span>
+                    <span>${w.nombre}</span>
+                    <button type="button" class="text-red-600 hover:text-red-800 font-bold ml-1">&times;</button>
                 `;
                 pill.querySelector("button").onclick = () => {
-                    if (state.colors.length <= 1) return alert("Debe existir al menos un tono de madera.");
-                    state.colors.splice(idx, 1);
+                    if (state.woods.length <= 1) return alert("Debe haber al menos una madera.");
+                    state.woods.splice(idx, 1);
                     saveState();
+                    renderMaterialsLists();
                     renderCatalogAndQuoteSelects();
-                    renderAdminPanel();
                 };
-                colorsList.appendChild(pill);
+                woodsList.appendChild(pill);
             });
 
-            const fabricsList = document.getElementById("admin-fabrics-list");
+            const fabricsList = document.getElementById("fabrics-list");
             fabricsList.innerHTML = "";
             state.fabrics.forEach((f, idx) => {
                 const pill = document.createElement("div");
-                pill.className = "inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-madera-media/40 bg-madera-clara/40 text-xs font-medium text-madera-texto";
+                pill.className = "inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-gray-200 bg-gray-50 text-xs font-medium";
                 pill.innerHTML = `
-                    <span class="w-4 h-4 rounded border border-madera-oscura/30" style="background:${f.hex}"></span>
+                    <span class="w-3.5 h-3.5 rounded-full border border-gray-300" style="background:${f.hex}"></span>
                     <span>${f.nombre}</span>
-                    <button type="button" class="text-red-700 hover:text-red-900 font-bold ml-1" title="Eliminar tela">&times;</button>
+                    <button type="button" class="text-red-600 hover:text-red-800 font-bold ml-1">&times;</button>
                 `;
                 pill.querySelector("button").onclick = () => {
                     state.fabrics.splice(idx, 1);
                     saveState();
+                    renderMaterialsLists();
                     renderCatalogAndQuoteSelects();
-                    renderAdminPanel();
                 };
                 fabricsList.appendChild(pill);
-            });
-
-            renderVariantBuilders();
-
-            const catList = document.getElementById("admin-categories-list");
-            const catSelect = document.getElementById("new-item-category");
-            const prevCatSelect = catSelect.value;
-            catList.innerHTML = "";
-            catSelect.innerHTML = "";
-
-            Object.entries(state.catalog).forEach(([key, cat]) => {
-                const opt = document.createElement("option");
-                opt.value = key;
-                opt.textContent = cat.title;
-                catSelect.appendChild(opt);
-
-                const card = document.createElement("div");
-                card.className = "p-4 rounded-xl border border-gray-200 bg-[#FAFAFA] flex flex-col justify-between gap-3";
-                card.innerHTML = `
-                    <div>
-                        <p class="font-serif font-bold text-sm text-madera-oscura">${cat.title}</p>
-                        <p class="text-[11px] text-gray-500 mt-0.5">Cotización: ${cat.formTipo || cat.title}</p>
-                        <p class="text-[11px] text-gray-500">Muebles: ${(cat.items || []).length}</p>
-                    </div>
-                    <button type="button" class="text-xs font-medium text-red-600 hover:underline self-start">Eliminar categoría</button>
-                `;
-                card.querySelector("button").onclick = () => {
-                    if (Object.keys(state.catalog).length <= 1) return alert("Debe quedar al menos una categoría.");
-                    delete state.catalog[key];
-                    saveState();
-                    renderCatalogAndQuoteSelects();
-                    renderAdminPanel();
-                };
-                catList.appendChild(card);
-            });
-
-            if (prevCatSelect && state.catalog[prevCatSelect]) {
-                catSelect.value = prevCatSelect;
-            }
-            renderAdminItemsList();
-        }
-
-        function renderAdminItemsList() {
-            const catKey = document.getElementById("new-item-category").value;
-            const container = document.getElementById("admin-items-list");
-            container.innerHTML = "";
-            const items = (state.catalog[catKey] && state.catalog[catKey].items) || [];
-            if (items.length === 0) {
-                container.innerHTML = '<p class="text-xs text-gray-500 col-span-full">No hay muebles en esta categoría.</p>';
-                return;
-            }
-            items.forEach((item, idx) => {
-                const numCombos = (item.combinaciones || []).length;
-                const numMaderas = (item.colores || []).length;
-                const numTelas = (item.telas || []).length;
-                const resumen = numCombos > 0
-                    ? `${numCombos} combinación(es) madera+tela`
-                    : `${numMaderas} madera(s) · ${numTelas} tela(s)`;
-                const box = document.createElement("div");
-                box.className = "border border-gray-200 rounded-xl p-3.5 bg-[#FAFAFA] flex flex-col justify-between gap-2.5";
-                box.innerHTML = `
-                    <div>
-                        <img src="${item.imagen}" alt="${item.nombre}" class="w-full h-28 object-cover rounded-lg mb-2.5">
-                        <p class="font-serif font-bold text-xs text-madera-oscura">${item.nombre}</p>
-                        <p class="text-[11px] text-gray-600 line-clamp-2 mt-0.5">${item.descripcion}</p>
-                        <p class="text-[10px] text-madera-media font-medium mt-1.5">${resumen}</p>
-                    </div>
-                    <button type="button" class="text-xs font-medium text-red-600 hover:underline self-start">Quitar mueble</button>
-                `;
-                box.querySelector("button").onclick = () => {
-                    state.catalog[catKey].items.splice(idx, 1);
-                    saveState();
-                    renderCatalogAndQuoteSelects();
-                    renderAdminItemsList();
-                };
-                container.appendChild(box);
             });
         }
 
@@ -1468,15 +1366,16 @@
             return /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(correo);
         }
 
+        /* ---------------- INICIALIZACIÓN DE EVENTOS ---------------- */
         document.addEventListener("DOMContentLoaded", () => {
-            renderCatalogAndQuoteSelects();
-            renderAdminPanel();
+            syncOwnerUI();
 
             const btn = document.getElementById("mobile-menu-btn");
             const menu = document.getElementById("mobile-menu");
             btn.addEventListener("click", () => menu.classList.toggle("hidden"));
             menu.querySelectorAll("a").forEach(link => link.addEventListener("click", () => menu.classList.add("hidden")));
 
+            // Autenticación Dueños
             const loginModal = document.getElementById("owner-login-modal");
             const loginForm = document.getElementById("owner-login-form");
             const passInput = document.getElementById("owner-password-input");
@@ -1485,7 +1384,7 @@
             const openLogin = () => {
                 menu.classList.add("hidden");
                 if (isOwner) {
-                    document.getElementById("owner-admin-panel").scrollIntoView({ behavior: "smooth" });
+                    document.getElementById("catalogo").scrollIntoView({ behavior: "smooth" });
                     return;
                 }
                 loginErr.classList.add("hidden");
@@ -1503,7 +1402,7 @@
             const logout = () => {
                 isOwner = false;
                 sessionStorage.removeItem(STORAGE_KEY_SESSION);
-                renderAdminPanel();
+                syncOwnerUI();
             };
 
             document.getElementById("nav-owner-btn").addEventListener("click", openLogin);
@@ -1520,25 +1419,106 @@
                     isOwner = true;
                     sessionStorage.setItem(STORAGE_KEY_SESSION, "1");
                     closeLogin();
-                    renderAdminPanel();
-                    document.getElementById("owner-admin-panel").scrollIntoView({ behavior: "smooth" });
+                    syncOwnerUI();
+                    document.getElementById("catalogo").scrollIntoView({ behavior: "smooth" });
                 } else {
                     loginErr.classList.remove("hidden");
                 }
             });
 
-            document.getElementById("add-color-form").addEventListener("submit", (e) => {
+            // Guardar Mueble y sus Variantes
+            document.getElementById("item-editor-form").addEventListener("submit", (e) => {
                 e.preventDefault();
-                const nombre = document.getElementById("new-color-name").value.trim();
-                const hex = document.getElementById("new-color-hex").value;
-                if (!nombre) return;
-                if (state.colors.some(c => c.nombre.toLowerCase() === nombre.toLowerCase())) {
-                    return alert("Ese tono de madera ya existe.");
+                const nombre = document.getElementById("editor-item-name").value.trim();
+                const descripcion = document.getElementById("editor-item-desc").value.trim();
+                const rows = Array.from(document.querySelectorAll("#editor-variants-list .variant-row"));
+
+                const variantes = [];
+                for (const r of rows) {
+                    const madera = r.querySelector(".var-wood").value;
+                    const tela = r.querySelector(".var-fabric").value;
+                    const imagen = r.querySelector(".var-img-url").value.trim();
+
+                    if (!imagen) {
+                        return alert("Cada variante debe tener una imagen (URL o archivo subido).");
+                    }
+                    if (!madera && !tela) {
+                        return alert("Selecciona al menos una madera o una tela en cada variante.");
+                    }
+                    variantes.push({ madera, tela, imagen });
                 }
-                state.colors.push({ nombre, hex });
+
+                const newItem = { nombre, descripcion, variantes };
+                if (editingItemIndex !== null) {
+                    state.catalog[currentCategoryKey].items[editingItemIndex] = newItem;
+                } else {
+                    state.catalog[currentCategoryKey].items.push(newItem);
+                }
+
                 saveState();
+                closeItemEditorModal();
                 renderCatalogAndQuoteSelects();
-                renderAdminPanel();
+                openCategoryModal(currentCategoryKey);
+            });
+
+            // Guardar Categoría
+            document.getElementById("cat-edit-file").addEventListener("change", (e) => {
+                fileToCompressedDataUrl(e.target.files[0], (dataUrl) => {
+                    uploadedCatEditorDataUrl = dataUrl;
+                    if (dataUrl) document.getElementById("cat-edit-image").value = dataUrl;
+                });
+            });
+
+            document.getElementById("category-editor-form").addEventListener("submit", (e) => {
+                e.preventDefault();
+                const title = document.getElementById("cat-edit-title").value.trim();
+                const formTipo = document.getElementById("cat-edit-formtipo").value.trim() || title;
+                const description = document.getElementById("cat-edit-desc").value.trim();
+                const coverImage = uploadedCatEditorDataUrl || document.getElementById("cat-edit-image").value.trim();
+
+                if (!title || !coverImage) return alert("Completa el nombre y la imagen de portada.");
+
+                if (editingCategoryKey && state.catalog[editingCategoryKey]) {
+                    state.catalog[editingCategoryKey].title = title;
+                    state.catalog[editingCategoryKey].badge = title;
+                    state.catalog[editingCategoryKey].formTipo = formTipo;
+                    state.catalog[editingCategoryKey].description = description;
+                    state.catalog[editingCategoryKey].coverImage = coverImage;
+                } else {
+                    let key = slugify(title);
+                    if (state.catalog[key]) key += "_" + Date.now().toString().slice(-4);
+                    state.catalog[key] = {
+                        title,
+                        badge: title,
+                        formTipo,
+                        coverImage,
+                        description,
+                        items: []
+                    };
+                    editingCategoryKey = key;
+                }
+
+                saveState();
+                closeCategoryEditorModal();
+                renderCatalogAndQuoteSelects();
+                if (document.getElementById("category-modal").classList.contains("flex")) {
+                    openCategoryModal(editingCategoryKey);
+                }
+            });
+
+            // Agregar Maderas y Telas
+            document.getElementById("add-wood-form").addEventListener("submit", (e) => {
+                e.preventDefault();
+                const nombre = document.getElementById("new-wood-name").value.trim();
+                const hex = document.getElementById("new-wood-hex").value;
+                if (!nombre) return;
+                if (state.woods.some(w => w.nombre.toLowerCase() === nombre.toLowerCase())) {
+                    return alert("Esa madera ya está registrada.");
+                }
+                state.woods.push({ nombre, hex });
+                saveState();
+                renderMaterialsLists();
+                renderCatalogAndQuoteSelects();
                 e.target.reset();
             });
 
@@ -1548,167 +1528,25 @@
                 const hex = document.getElementById("new-fabric-hex").value;
                 if (!nombre) return;
                 if (state.fabrics.some(f => f.nombre.toLowerCase() === nombre.toLowerCase())) {
-                    return alert("Ese tipo de tela ya existe.");
+                    return alert("Esa tela ya está registrada.");
                 }
                 state.fabrics.push({ nombre, hex });
                 saveState();
+                renderMaterialsLists();
                 renderCatalogAndQuoteSelects();
-                renderAdminPanel();
                 e.target.reset();
             });
 
-            document.getElementById("combo-image-file").addEventListener("change", (e) => {
-                fileToCompressedDataUrl(e.target.files[0], (dataUrl) => {
-                    uploadedComboDataUrl = dataUrl;
-                    if (dataUrl) document.getElementById("combo-image-url").value = "Imagen cargada desde equipo";
-                });
-            });
-
-            document.getElementById("btn-add-combo").addEventListener("click", () => {
-                const mIdx = Number(document.getElementById("combo-madera-select").value);
-                const tIdx = Number(document.getElementById("combo-tela-select").value);
-                const maderaObj = state.colors[mIdx];
-                const telaObj = state.fabrics[tIdx];
-                const urlInput = document.getElementById("combo-image-url");
-                const mainItemUrl = document.getElementById("new-item-image").value.trim();
-                const typedUrl = urlInput.value.trim();
-                const imgSrc = uploadedComboDataUrl || (typedUrl && typedUrl !== "Imagen cargada desde equipo" ? typedUrl : (uploadedItemDataUrl || mainItemUrl));
-
-                if (!maderaObj || !telaObj) {
-                    return alert("Asegúrate de tener al menos un tipo de madera y un tipo de tela registrados.");
-                }
-                if (!imgSrc) {
-                    return alert("Ingresa una URL o sube una imagen para la combinación de madera y tela.");
-                }
-
-                draftCombinations.push({
-                    madera: maderaObj.nombre,
-                    maderaHex: maderaObj.hex,
-                    tela: telaObj.nombre,
-                    telaHex: telaObj.hex,
-                    imagen: imgSrc
-                });
-
-                uploadedComboDataUrl = "";
-                urlInput.value = "";
-                document.getElementById("combo-image-file").value = "";
-                renderComboBuilder();
-            });
-
-            document.getElementById("new-cat-file").addEventListener("change", (e) => {
-                fileToCompressedDataUrl(e.target.files[0], (dataUrl) => {
-                    uploadedCatDataUrl = dataUrl;
-                    if (dataUrl) document.getElementById("new-cat-image").value = "Imagen cargada desde equipo";
-                });
-            });
-
-            document.getElementById("add-category-form").addEventListener("submit", (e) => {
-                e.preventDefault();
-                const title = document.getElementById("new-cat-title").value.trim();
-                const formTipo = document.getElementById("new-cat-formtipo").value.trim() || title;
-                const urlVal = document.getElementById("new-cat-image").value.trim();
-                const description = document.getElementById("new-cat-desc").value.trim() || "Muebles personalizados fabricados bajo pedido en Chihuahua.";
-                const coverImage = uploadedCatDataUrl || urlVal;
-                if (!title || !coverImage) return alert("Completa título e imagen.");
-
-                let key = slugify(title);
-                if (state.catalog[key]) key = key + "_" + Date.now().toString().slice(-4);
-
-                state.catalog[key] = {
-                    title,
-                    badge: title,
-                    formTipo,
-                    coverImage,
-                    description,
-                    items: []
-                };
-                uploadedCatDataUrl = "";
-                saveState();
-                renderCatalogAndQuoteSelects();
-                renderAdminPanel();
-                e.target.reset();
-            });
-
-            document.getElementById("new-item-file").addEventListener("change", (e) => {
-                fileToCompressedDataUrl(e.target.files[0], (dataUrl) => {
-                    uploadedItemDataUrl = dataUrl;
-                    if (dataUrl) document.getElementById("new-item-image").value = "Imagen cargada desde equipo";
-                });
-            });
-
-            document.getElementById("new-item-category").addEventListener("change", renderAdminItemsList);
-
-            document.getElementById("add-item-form").addEventListener("submit", (e) => {
-                e.preventDefault();
-                const catKey = document.getElementById("new-item-category").value;
-                const nombre = document.getElementById("new-item-name").value.trim();
-                const urlVal = document.getElementById("new-item-image").value.trim();
-                const descripcion = document.getElementById("new-item-desc").value.trim();
-                const fallbackComboImg = draftCombinations[0] ? draftCombinations[0].imagen : "";
-                const imagen = uploadedItemDataUrl || urlVal || fallbackComboImg;
-
-                if (!catKey || !state.catalog[catKey] || !nombre || !imagen) {
-                    return alert("Completa categoría, nombre e imagen del mueble.");
-                }
-
-                const combinaciones = draftCombinations.map(c => ({ ...c }));
-
-                const checkedColorIndices = Array.from(document.querySelectorAll(".color-item-check:checked")).map(cb => Number(cb.value));
-                const colores = combinaciones.length > 0
-                    ? []
-                    : (checkedColorIndices.length > 0 ? checkedColorIndices : state.colors.slice(0, Math.min(3, state.colors.length)).map((_, i) => i))
-                        .map(i => {
-                            const baseColor = state.colors[i];
-                            if (!baseColor) return null;
-                            const inputEl = document.querySelector(`[data-color-url="${i}"]`);
-                            const typedUrl = inputEl ? inputEl.value.trim() : "";
-                            const varImg = colorVariantImages[i] || (typedUrl && typedUrl !== "Imagen cargada desde equipo" ? typedUrl : imagen);
-                            return { nombre: baseColor.nombre, hex: baseColor.hex, imagen: varImg };
-                        })
-                        .filter(Boolean);
-
-                const checkedFabricIndices = Array.from(document.querySelectorAll(".fabric-item-check:checked")).map(cb => Number(cb.value));
-                const telas = combinaciones.length > 0
-                    ? []
-                    : checkedFabricIndices
-                        .map(i => {
-                            const baseFabric = state.fabrics[i];
-                            if (!baseFabric) return null;
-                            const inputEl = document.querySelector(`[data-fabric-url="${i}"]`);
-                            const typedUrl = inputEl ? inputEl.value.trim() : "";
-                            const varImg = fabricVariantImages[i] || (typedUrl && typedUrl !== "Imagen cargada desde equipo" ? typedUrl : imagen);
-                            return { nombre: baseFabric.nombre, hex: baseFabric.hex, imagen: varImg };
-                        })
-                        .filter(Boolean);
-
-                state.catalog[catKey].items.push({ nombre, imagen, descripcion, combinaciones, colores, telas });
-                uploadedItemDataUrl = "";
-                draftCombinations = [];
-                Object.keys(colorVariantImages).forEach(k => delete colorVariantImages[k]);
-                Object.keys(fabricVariantImages).forEach(k => delete fabricVariantImages[k]);
-
-                saveState();
-                renderCatalogAndQuoteSelects();
-                renderAdminItemsList();
-                renderAdminPanel();
-                e.target.reset();
-            });
-
+            // Restablecer catálogo
             document.getElementById("btn-reset-catalog").addEventListener("click", () => {
-                if (!confirm("¿Restablecer categorías, muebles, maderas, telas y combinaciones a los valores iniciales?")) return;
-                localStorage.removeItem(STORAGE_KEY_CATALOG);
-                localStorage.removeItem(STORAGE_KEY_COLORS);
-                localStorage.removeItem(STORAGE_KEY_FABRICS);
-                draftCombinations = [];
-                state = {
-                    colors: JSON.parse(JSON.stringify(DEFAULT_COLORS)),
-                    fabrics: JSON.parse(JSON.stringify(DEFAULT_FABRICS)),
-                    catalog: JSON.parse(JSON.stringify(DEFAULT_CATALOG))
-                };
+                if (!confirm("¿Restablecer categorías, muebles, maderas y telas a los valores iniciales?")) return;
+                localStorage.removeItem(STORAGE_KEY_STATE);
+                state = loadState();
+                closeCategoryModal();
                 renderCatalogAndQuoteSelects();
-                renderAdminPanel();
             });
 
+            // Validación y Envío del Formulario de Cotización
             const nombreInput = document.getElementById("nombre");
             const errNombre = document.getElementById("error-nombre");
             nombreInput.addEventListener("input", () => {
@@ -1743,8 +1581,6 @@
             const modal = document.getElementById("custom-modal");
             const modalTitle = document.getElementById("modal-title");
             const modalMessage = document.getElementById("modal-message");
-            const closeModalBtn = document.getElementById("close-modal-btn");
-            const modalOverlay = document.getElementById("modal-overlay");
 
             const showModal = (titulo, mensaje) => {
                 modalTitle.textContent = titulo;
@@ -1849,8 +1685,8 @@
                 }
             });
 
-            closeModalBtn.addEventListener("click", hideModal);
-            modalOverlay.addEventListener("click", hideModal);
+            document.getElementById("close-modal-btn").addEventListener("click", hideModal);
+            document.getElementById("modal-overlay").addEventListener("click", hideModal);
         });
     </script>
 </body>
