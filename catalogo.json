@@ -158,17 +158,6 @@
               "imagen": "https://raw.githubusercontent.com/Intracrow/kardex-web/main/img/mueble_1796596251705_ba0vs.jpg"
             }
           ]
-        },
-        {
-          "nombre": "Cocina australiana",
-          "descripcion": "fsdfsdfs",
-          "variantes": [
-            {
-              "madera": "Cerezo",
-              "tela": "",
-              "imagen": "https://raw.githubusercontent.com/Intracrow/kardex-web/main/img/mueble_1796599431720_ccfcd.jpg"
-            }
-          ]
         }
       ]
     },
