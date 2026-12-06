@@ -11,7 +11,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
 
     <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    <script type="text/javascript" src="https://me.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=kEEV29LLEEZfyBt2VlXvoP3j1GaI7RZMGeObdpQHbmdHn6BBb4B0vJ5W1JZdhZzBTEyEGc4BbnlezOtBUPYsF8tVuOPLrky1U1Bc4w9kNBhHx-9AAfQ4Qp7ImHLPE_v8vg6Mh5i2Yf7BMsbiCZVaC0AGKpr4n1vMigq1GQE1rVqIdivpMcOB5Aw4pEpKwXGXsrQisTkHkNiHBlGbY9QdEONpUPJ0F_rhlLmqdF4b1-wanxMi9kIS9YGmISM-VPom8gv1r6eYSSLYJXjgJZYZnZnTZe21kIvbHf_iOYKtze46pW3yEKSAdcXZgx762vgu" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://me.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jb250cmlidXRpb24udXNlcmNvbnRlbnQuZ29vZ2xlLmNvbS9kb3dubG9hZD9jPUNneGlZWEprWDNOMGIzSmhaMlVTVUJJTmNtVnpjRzl1YzJWZlpHRjBZUm9fQ2pBNE56YzNOREl3TlRRd05ERTRZelk1TURBd05qWXhabU5rTXpVM056TTVPVEEyTW1JNVlUUmhZamN5WmpJNU9UY1NDeElIRU9QSng2akRBaGdCJmZpbGVuYW1lPWluZGV4Lmh0bWwmb3BpPTEwMzEzNTA1MA"/><script src="https://cdn.tailwindcss.com"></script>
 
     <!-- Paleta de colores -->
     <script>
@@ -639,7 +639,7 @@
     </div>
 
     <script>
-        const GOOGLE_SHEETS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbznvnrB0k9jnrsdmqBHVmqCuG-Wyx2tnGX7t_KnbpF_4DMIMX_UuHGv3xPCiz1gQKxH/exec";
+        const GOOGLE_SHEETS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbyXnU159AFyS_hp04EASDnB8-zYULd2Wc05cyEa1ScGLmicjtParwkR-Y52aQwscUKC/exec";
         const OWNER_PASSWORD = "kardex2026";
 
         const STORAGE_KEY_STATE = "kardex_catalog_v2";
@@ -1728,7 +1728,8 @@
                     tipoMueble,
                     modeloReferencia,
                     material,
-                    aclaraciones: aclaraciones || "Ninguna"
+                    aclaraciones: aclaraciones || "Ninguna",
+                    combinacionElegida: material.includes("+") ? material : "Ninguna"
                 };
 
                 try {
@@ -1762,3 +1763,4 @@
     </script>
 </body>
 </html>
+
