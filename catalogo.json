@@ -1,1 +1,142 @@
-{}
+{
+  "woods": [
+    {
+      "nombre": "Encino Natural",
+      "hex": "#D2B48C"
+    },
+    {
+      "nombre": "Nogal Oscuro",
+      "hex": "#4A2E1B"
+    },
+    {
+      "nombre": "Caoba Clásica",
+      "hex": "#6A2B28"
+    },
+    {
+      "nombre": "Cedro Tostado",
+      "hex": "#8B5A2B"
+    },
+    {
+      "nombre": "Pino Escandinavo",
+      "hex": "#EEDC82"
+    }
+  ],
+  "fabrics": [
+    {
+      "nombre": "Mezclilla Azul",
+      "hex": "#3B5978"
+    },
+    {
+      "nombre": "Lino Beige",
+      "hex": "#E6DEC8"
+    },
+    {
+      "nombre": "Terciopelo Gris",
+      "hex": "#6B7280"
+    },
+    {
+      "nombre": "Loneta Arena",
+      "hex": "#C8B89E"
+    }
+  ],
+  "catalog": {
+    "cocinas": {
+      "title": "Cocinas Integrales",
+      "badge": "Cocinas Integrales",
+      "formTipo": "Cocina Integral",
+      "coverImage": "https://images.unsplash.com/photo-1556909211-36987daf7b4d?auto=format&fit=crop&q=80&w=800",
+      "description": "Islas centrales, alacenas superiores y cocinas modernas o clásicas diseñadas a la medida.",
+      "items": [
+        {
+          "nombre": "Cocina Isla Encino Natural",
+          "descripcion": "Isla central espaciosa con cajoneras de cierre suave, alacenas superiores al techo y repisas integradas.",
+          "variantes": [
+            {
+              "madera": "Encino Natural",
+              "tela": "",
+              "imagen": "https://images.unsplash.com/photo-1556909211-36987daf7b4d?auto=format&fit=crop&q=80&w=1000"
+            },
+            {
+              "madera": "Nogal Oscuro",
+              "tela": "",
+              "imagen": "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&q=80&w=1000"
+            }
+          ]
+        }
+      ]
+    },
+    "closets": {
+      "title": "Clósets y Vestidores",
+      "badge": "Clósets y Vestidores",
+      "formTipo": "Clóset / Vestidor",
+      "coverImage": "https://www.elmueble.com/medio/2021/04/14/00490845_0aaeb1e0_2000x1196.jpg",
+      "description": "Vestidores abiertos, armarios empotrados y sistemas modulares con acabados finos.",
+      "items": [
+        {
+          "nombre": "Vestidor Abierto Roble Claro",
+          "descripcion": "Vestidor tipo Walk-in con zapateras inclinadas extraíbles, maleteros dobles y tubos colgadores de aluminio.",
+          "variantes": [
+            {
+              "madera": "Encino Natural",
+              "tela": "",
+              "imagen": "https://www.elmueble.com/medio/2021/04/14/00490845_0aaeb1e0_2000x1196.jpg"
+            }
+          ]
+        }
+      ]
+    },
+    "salas": {
+      "title": "Centros de Entretenimiento",
+      "badge": "Salas y TV",
+      "formTipo": "Sala / Centro de Entretenimiento",
+      "coverImage": "https://oechsle.vteximg.com.br/arquivos/ids/18161186-800-800/2597445_1.jpg?v=638536518720500000",
+      "description": "Paneles flotantes, lambrines, repisas y consolas para pantallas y salas de estar.",
+      "items": [
+        {
+          "nombre": "Panel Flotante Lambrin Encino",
+          "descripcion": "Pared decorativa en listones verticales de madera con consola inferior suspendida para aparatos.",
+          "variantes": [
+            {
+              "madera": "Encino Natural",
+              "tela": "",
+              "imagen": "https://oechsle.vteximg.com.br/arquivos/ids/18161186-800-800/2597445_1.jpg?v=638536518720500000"
+            }
+          ]
+        }
+      ]
+    },
+    "comedores": {
+      "title": "Comedores y Mesas",
+      "badge": "Comedores y Mesas",
+      "formTipo": "Comedor / Mesa",
+      "coverImage": "https://www.elmueble.com/medio/2020/10/07/00517094_d4158770_1200x1500.jpg",
+      "description": "Mesas robustas cuadradas, rectangulares y redondas con sillas artesanales a juego.",
+      "items": [
+        {
+          "nombre": "Comedor Sólido 8 Personas",
+          "descripcion": "Mesa robusta de cubierta gruesa con 8 sillas ergonómicas tapizadas en tela repelente a líquidos.",
+          "variantes": [
+            {
+              "madera": "Encino Natural",
+              "tela": "Mezclilla Azul",
+              "imagen": "https://www.elmueble.com/medio/2020/10/07/00517094_d4158770_1200x1500.jpg"
+            },
+            {
+              "madera": "Nogal Oscuro",
+              "tela": "Lino Beige",
+              "imagen": "https://images.unsplash.com/photo-1617806118233-18e1de247200?auto=format&fit=crop&q=80&w=1000"
+            }
+          ]
+        }
+      ]
+    },
+    "wqwq": {
+      "title": "wqwq",
+      "badge": "wqwq",
+      "formTipo": "wqwq",
+      "coverImage": "https://raw.githubusercontent.com/Intracrow/kardex-web/main/img/mueble_1796590302958_yv0bv.jpg",
+      "description": "wqwq",
+      "items": []
+    }
+  }
+}
