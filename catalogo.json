@@ -19,6 +19,26 @@
     {
       "nombre": "Pino Escandinavo",
       "hex": "#EEDC82"
+    },
+    {
+      "nombre": "Cerezo",
+      "hex": "#bb690c"
+    },
+    {
+      "nombre": "Caoba",
+      "hex": "#ecc8a7"
+    },
+    {
+      "nombre": "Roble",
+      "hex": "#b18b68"
+    },
+    {
+      "nombre": "Carbon Gray",
+      "hex": "#575766"
+    },
+    {
+      "nombre": "Roble blanco",
+      "hex": "#d1d1d1"
     }
   ],
   "fabrics": [
@@ -60,6 +80,82 @@
               "madera": "Nogal Oscuro",
               "tela": "",
               "imagen": "https://raw.githubusercontent.com/Intracrow/kardex-web/main/img/mueble_1796593682025_00gq4.jpg"
+            }
+          ]
+        },
+        {
+          "nombre": "Cocina Clásica Nogal y Mármol",
+          "descripcion": "Estructura tradicional en madera maciza de nogal con molduras talladas y cubierta preparada para piedra natural.",
+          "variantes": [
+            {
+              "madera": "Cedro Tostado",
+              "tela": "",
+              "imagen": "https://raw.githubusercontent.com/Intracrow/kardex-web/main/img/mueble_1796596241576_2zxmb.jpg"
+            },
+            {
+              "madera": "Carbon Gray",
+              "tela": "",
+              "imagen": "https://raw.githubusercontent.com/Intracrow/kardex-web/main/img/mueble_1796596243533_u5kxo.jpg"
+            }
+          ]
+        },
+        {
+          "nombre": "Cocina Minimalista en L Roble Claro",
+          "descripcion": "Diseño optimizado para espacios medianos con frentes lisos sin jaladeras visibles y herrajes ocultos.",
+          "variantes": [
+            {
+              "madera": "Roble",
+              "tela": "",
+              "imagen": "https://raw.githubusercontent.com/Intracrow/kardex-web/main/img/mueble_1796596244879_6hl7p.jpg"
+            },
+            {
+              "madera": "Roble blanco",
+              "tela": "",
+              "imagen": "https://raw.githubusercontent.com/Intracrow/kardex-web/main/img/mueble_1796596246260_lcbkd.jpg"
+            }
+          ]
+        },
+        {
+          "nombre": "Cocina Contemporánea Parota y Negro Mate",
+          "descripcion": "Combinación de veta natural de parota con gabinetes inferiores en acabado mate y torre para hornos empotrados.",
+          "variantes": [
+            {
+              "madera": "Nogal Oscuro",
+              "tela": "",
+              "imagen": "https://raw.githubusercontent.com/Intracrow/kardex-web/main/img/mueble_1796596247533_wcda5.jpg"
+            }
+          ]
+        },
+        {
+          "nombre": "Cocina en U Tradicional",
+          "descripcion": "Amplia superficie de trabajo con alacenas de piso a techo, especiero extraíble y escurridor integrado.",
+          "variantes": [
+            {
+              "madera": "Cerezo",
+              "tela": "",
+              "imagen": "https://raw.githubusercontent.com/Intracrow/kardex-web/main/img/mueble_1796596248764_h0byj.jpg"
+            }
+          ]
+        },
+        {
+          "nombre": "Cocina Compacta Tipo Galera",
+          "descripcion": "Distribución lineal funcional ideal para departamentos, con cajones profundos y repisas abiertas superiores.",
+          "variantes": [
+            {
+              "madera": "Roble blanco",
+              "tela": "",
+              "imagen": "https://raw.githubusercontent.com/Intracrow/kardex-web/main/img/mueble_1796596250337_eimeb.jpg"
+            }
+          ]
+        },
+        {
+          "nombre": "Cocina Integral con Barra Península Tzalam",
+          "descripcion": "Diseño abierto hacia el comedor con península de madera sólida, iluminación LED bajo alacena y despensa vertical.",
+          "variantes": [
+            {
+              "madera": "Roble",
+              "tela": "",
+              "imagen": "https://raw.githubusercontent.com/Intracrow/kardex-web/main/img/mueble_1796596251705_ba0vs.jpg"
             }
           ]
         }
