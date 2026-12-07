@@ -68,7 +68,7 @@
       "title": "Cocinas Integrales",
       "badge": "Cocinas Integrales",
       "formTipo": "Cocina Integral",
-      "coverImage": "https://images.unsplash.com/photo-1556909211-36987daf7b4d?auto=format&fit=crop&q=80&w=800",
+      "coverImage": "https://raw.githubusercontent.com/Intracrow/kardex-web/main/img/mueble_1796614897410_dente.jpg",
       "description": "Islas centrales, alacenas superiores y cocinas modernas o clásicas diseñadas a la medida.",
       "items": [
         {
@@ -169,7 +169,7 @@
       "title": "Clósets y Vestidores",
       "badge": "Clósets y Vestidores",
       "formTipo": "Clóset / Vestidor",
-      "coverImage": "https://www.elmueble.com/medio/2021/04/14/00490845_0aaeb1e0_2000x1196.jpg",
+      "coverImage": "https://raw.githubusercontent.com/Intracrow/kardex-web/main/img/mueble_1796614899369_dcv2c.jpg",
       "description": "Vestidores abiertos, armarios empotrados y sistemas modulares con acabados finos.",
       "items": [
         {
@@ -310,9 +310,94 @@
           "descripcion": "Pared decorativa en listones verticales de madera con consola inferior suspendida para aparatos.",
           "variantes": [
             {
-              "madera": "Encino Natural",
+              "madera": "Cerezo",
               "tela": "",
               "imagen": "https://oechsle.vteximg.com.br/arquivos/ids/18161186-800-800/2597445_1.jpg?v=638536518720500000"
+            }
+          ]
+        },
+        {
+          "nombre": "Panel Flotante Lambrín y Consola",
+          "descripcion": "Muro decorativo con listones verticales de madera, soporte oculto para pantalla y mueble bajo suspendido.",
+          "variantes": [
+            {
+              "madera": "Nogal Oscuro",
+              "tela": "",
+              "imagen": "https://raw.githubusercontent.com/Intracrow/kardex-web/main/img/mueble_1796614900931_jyfxu.jpg"
+            },
+            {
+              "madera": "Cerezo",
+              "tela": "",
+              "imagen": "https://raw.githubusercontent.com/Intracrow/kardex-web/main/img/mueble_1796614902439_rhx3k.jpg"
+            }
+          ]
+        },
+        {
+          "nombre": "Mueble de Sala Modular Parota Maciza",
+          "descripcion": "Estructura robusta con cubos laterales para libros, nichos para consolas y cajones amplios con rieles telescópicos.",
+          "variantes": [
+            {
+              "madera": "Caoba Clásica",
+              "tela": "",
+              "imagen": "https://raw.githubusercontent.com/Intracrow/kardex-web/main/img/mueble_1796614903710_rznbu.jpg"
+            },
+            {
+              "madera": "Pino Escandinavo",
+              "tela": "",
+              "imagen": "https://raw.githubusercontent.com/Intracrow/kardex-web/main/img/mueble_1796614905071_yk31x.jpg"
+            }
+          ]
+        },
+        {
+          "nombre": "Centro de TV Estilo Industrial Madera y Herrería",
+          "descripcion": "Cubierta gruesa de madera natural combinada con estructura metálica negra y estantes laterales abiertos.",
+          "variantes": [
+            {
+              "madera": "Cedro Tostado",
+              "tela": "",
+              "imagen": "https://raw.githubusercontent.com/Intracrow/kardex-web/main/img/mueble_1796614906591_g457w.jpg"
+            },
+            {
+              "madera": "Carbon Gray",
+              "tela": "",
+              "imagen": "https://raw.githubusercontent.com/Intracrow/kardex-web/main/img/mueble_1796614908135_jq7ve.jpg"
+            },
+            {
+              "madera": "Nogal Oscuro",
+              "tela": "",
+              "imagen": "https://raw.githubusercontent.com/Intracrow/kardex-web/main/img/mueble_1796614909537_kqtsg.jpg"
+            }
+          ]
+        },
+        {
+          "nombre": "Librero y Centro Multimedia",
+          "descripcion": "Mueble integral de pared completa con vitrinas laterales, espacio central para pantalla de hasta 75 pulgadas y molduras finas.",
+          "variantes": [
+            {
+              "madera": "Cerezo",
+              "tela": "",
+              "imagen": "https://raw.githubusercontent.com/Intracrow/kardex-web/main/img/mueble_1796614911064_srpeb.jpg"
+            },
+            {
+              "madera": "Pino Estufado negro",
+              "tela": "",
+              "imagen": "https://raw.githubusercontent.com/Intracrow/kardex-web/main/img/mueble_1796614912580_bcvr6.jpg"
+            }
+          ]
+        },
+        {
+          "nombre": "Centro de Entretenimiento Esquinero",
+          "descripcion": "Mueble diseñado para optimizar salas pequeñas, con repisas inferiores para equipos y cajón oculto.",
+          "variantes": [
+            {
+              "madera": "Roble blanco",
+              "tela": "",
+              "imagen": "https://raw.githubusercontent.com/Intracrow/kardex-web/main/img/mueble_1796614914102_hx44v.jpg"
+            },
+            {
+              "madera": "Cerezo",
+              "tela": "",
+              "imagen": "https://raw.githubusercontent.com/Intracrow/kardex-web/main/img/mueble_1796614915697_lcg77.jpg"
             }
           ]
         }
