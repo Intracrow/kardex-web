@@ -11,7 +11,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
 
     <!-- Tailwind CSS -->
-    <script type="text/javascript" src="https://me.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=bLdg8shqaEwztZV1_Hy-oytPUtiKhUq2kMXWZpBA8asOZ-blEMXITNUxKFnOYKcM1QoHT5zDuQ7SO9wH2O4DV98xp9Uwb_cHtnXU6m_j8Zr-R-zDOCcxKPnahnXxbENxBDmyv2e2A2Hdavyld52sw7Ewn3znLmxAQ0HaDZAoPm4u3wN_4aB32YctnPTmldn7LHwdZfdA7GaNkrxwdMdo2Unc9oObUbXD6bcnuBALNT5DqYI5XCSuHj0uUbKGQC-xrc63Oda6H3LWzybj2H2Ve8nVLIooO3JtRa-LjY5EnXGFfAFeGAL1Fh-NLKGEPlFO" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://me.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jb250cmlidXRpb24udXNlcmNvbnRlbnQuZ29vZ2xlLmNvbS9kb3dubG9hZD9jPUNneGlZWEprWDNOMGIzSmhaMlVTVUJJTmNtVnpjRzl1YzJWZlpHRjBZUm9fQ2pBeE9HUTJZemRoTVROaE9ETmlaR1V3TURBd05qWXhabVF6TkdGaU9ETTFNakEyTW1KaE16QXpOR1V3WkRKbFlqVVNDeElIRU9QSng2akRBaGdCJmZpbGVuYW1lPWluZGV4Lmh0bWwmb3BpPTEwMzEzNTA1MA"/><script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
 
     <!-- Paleta de colores -->
     <script>
@@ -114,6 +114,10 @@
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
                     Guardar Cambios para Todos
                 </button>
+                <a href="https://docs.google.com/spreadsheets/d/1iX40MHCklerVBJBIv739y94IXSX4VdTa4Oa8SHmfsiU/edit?usp=sharing" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-madera-clara hover:bg-white text-madera-oscura shadow-sm transition inline-flex items-center gap-1.5">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                    Cotizaciones
+                </a>
                 <button type="button" onclick="openMaterialsModal()" class="px-3 py-1.5 text-xs font-medium rounded-lg bg-madera-media hover:bg-[#a88258] text-white transition">
                     Maderas y Telas
                 </button>
@@ -839,7 +843,6 @@
             const indicator = document.getElementById("catalog-loading-indicator");
             if (indicator) indicator.classList.remove("hidden");
             try {
-                // Lee primero desde raw.githubusercontent.com para evitar retraso de caché de GitHub Pages
                 const rawUrl = `https://raw.githubusercontent.com/${GITHUB_OWNER}/${GITHUB_REPO}/${GITHUB_BRANCH}/${GITHUB_CATALOG_PATH}?t=${Date.now()}`;
                 let res = await fetch(rawUrl, { cache: "no-store" });
                 if (!res.ok) {
@@ -856,7 +859,7 @@
                     renderCatalogAndQuoteSelects();
                 }
             } catch (err) {
-                // Si catalogo.json aún está vacío ({}) o no hay red, mantiene el respaldo local/inicial
+                // Mantiene respaldo local/inicial si falla red
             } finally {
                 if (indicator) indicator.classList.add("hidden");
             }
@@ -876,7 +879,6 @@
             btn.textContent = "Guardando en GitHub...";
 
             try {
-                // Convertir imágenes locales subidas (data:image/...) en archivos reales dentro de /img/ en GitHub
                 for (const cat of Object.values(state.catalog)) {
                     if (cat.coverImage && cat.coverImage.startsWith("data:image/")) {
                         cat.coverImage = await uploadDataUrlImageToGitHub(cat.coverImage, token);
@@ -1876,5 +1878,3 @@
     </script>
 </body>
 </html>
-
-
