@@ -404,17 +404,6 @@
               "imagen": "https://raw.githubusercontent.com/Intracrow/kardex-web/main/img/mueble_1796614915697_lcg77.jpg"
             }
           ]
-        },
-        {
-          "nombre": "vicente",
-          "descripcion": "canta",
-          "variantes": [
-            {
-              "madera": "Roble",
-              "tela": "Mezclilla Azul",
-              "imagen": "https://raw.githubusercontent.com/Intracrow/kardex-web/main/img/mueble_1796684039609_h1hi1.jpg"
-            }
-          ]
         }
       ]
     },
