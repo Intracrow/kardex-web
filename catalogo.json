@@ -300,9 +300,9 @@
     },
     "salas": {
       "title": "Centros de Entretenimiento",
-      "badge": "Salas y TV",
+      "badge": "Centros de Entretenimiento",
       "formTipo": "Sala / Centro de Entretenimiento",
-      "coverImage": "https://oechsle.vteximg.com.br/arquivos/ids/18161186-800-800/2597445_1.jpg?v=638536518720500000",
+      "coverImage": "https://raw.githubusercontent.com/Intracrow/kardex-web/main/img/mueble_1796615019280_lg59z.jpg",
       "description": "Paneles flotantes, lambrines, repisas y consolas para pantallas y salas de estar.",
       "items": [
         {
