@@ -178,6 +178,22 @@
               "imagen": "https://www.elmueble.com/medio/2021/04/14/00490845_0aaeb1e0_2000x1196.jpg"
             }
           ]
+        },
+        {
+          "nombre": "Vestidor Walk-In Nogal Americano",
+          "descripcion": "Sistema abierto en escuadra con doble tubo colgador, zapateras inclinadas e isla central con cajones joyeros.",
+          "variantes": [
+            {
+              "madera": "Nogal Oscuro",
+              "tela": "",
+              "imagen": "https://raw.githubusercontent.com/Intracrow/kardex-web/main/img/mueble_1796609711228_wpiuu.jpg"
+            },
+            {
+              "madera": "Carbon Gray",
+              "tela": "",
+              "imagen": "https://raw.githubusercontent.com/Intracrow/kardex-web/main/img/mueble_1796609713301_1g1jk.jpg"
+            }
+          ]
         }
       ]
     },
