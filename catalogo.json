@@ -39,6 +39,10 @@
     {
       "nombre": "Roble blanco",
       "hex": "#d1d1d1"
+    },
+    {
+      "nombre": "Pino Estufado negro",
+      "hex": "#242423"
     }
   ],
   "fabrics": [
@@ -192,6 +196,103 @@
               "madera": "Carbon Gray",
               "tela": "",
               "imagen": "https://raw.githubusercontent.com/Intracrow/kardex-web/main/img/mueble_1796609713301_1g1jk.jpg"
+            }
+          ]
+        },
+        {
+          "nombre": "Clóset Empotrado Puertas Corredizas",
+          "descripcion": "Diseño de piso a techo con rieles silenciosos, maletero superior y cajoneras internas de cierre lento.",
+          "variantes": [
+            {
+              "madera": "Roble blanco",
+              "tela": "",
+              "imagen": "https://raw.githubusercontent.com/Intracrow/kardex-web/main/img/mueble_1796612220685_tt9ft.jpg"
+            }
+          ]
+        },
+        {
+          "nombre": "Clóset Minimalista",
+          "descripcion": "Contraste luminoso con puertas abatibles lisas, entrepaños ajustables y módulo vertical para abrigos largos.",
+          "variantes": [
+            {
+              "madera": "Roble blanco",
+              "tela": "",
+              "imagen": "https://raw.githubusercontent.com/Intracrow/kardex-web/main/img/mueble_1796612222250_8b09j.jpg"
+            }
+          ]
+        },
+        {
+          "nombre": "Vestidor Modular en U",
+          "descripcion": "Madera aromática natural ideal para conservación de prendas, con pantaloneras extraíbles y espejo cuerpo completo.",
+          "variantes": [
+            {
+              "madera": "Cerezo",
+              "tela": "",
+              "imagen": "https://raw.githubusercontent.com/Intracrow/kardex-web/main/img/mueble_1796612223417_dg9fj.jpg"
+            }
+          ]
+        },
+        {
+          "nombre": "Clóset Juvenil Compacto",
+          "descripcion": "Distribución práctica con escritorio plegable integrado, cuatro cajones inferiores y compartimentos superiores.",
+          "variantes": [
+            {
+              "madera": "Pino Estufado negro",
+              "tela": "",
+              "imagen": "https://raw.githubusercontent.com/Intracrow/kardex-web/main/img/mueble_1796612225648_0lc6l.jpg"
+            },
+            {
+              "madera": "Nogal Oscuro",
+              "tela": "",
+              "imagen": "https://raw.githubusercontent.com/Intracrow/kardex-web/main/img/mueble_1796612227346_46n7v.jpg"
+            }
+          ]
+        },
+        {
+          "nombre": "Armario Independiente Estilo Artesanal Parota",
+          "descripcion": "Mueble robusto de dos puertas con vetas continuas, entrepaños gruesos y base elevada de madera sólida.",
+          "variantes": [
+            {
+              "madera": "Nogal Oscuro",
+              "tela": "",
+              "imagen": "https://raw.githubusercontent.com/Intracrow/kardex-web/main/img/mueble_1796612228761_4nj3j.jpg"
+            }
+          ]
+        },
+        {
+          "nombre": "Clóset Vestidor con Vitrina de Cristal Ahumado",
+          "descripcion": "Módulos exhibidores para bolsos y calzado con iluminación cálida interior y acabados en madera oscura.",
+          "variantes": [
+            {
+              "madera": "Pino Escandinavo",
+              "tela": "",
+              "imagen": "https://raw.githubusercontent.com/Intracrow/kardex-web/main/img/mueble_1796612230140_unoz5.jpg"
+            },
+            {
+              "madera": "Pino Estufado negro",
+              "tela": "",
+              "imagen": "https://raw.githubusercontent.com/Intracrow/kardex-web/main/img/mueble_1796612231934_x17n9.jpg"
+            },
+            {
+              "madera": "Roble blanco",
+              "tela": "",
+              "imagen": "https://raw.githubusercontent.com/Intracrow/kardex-web/main/img/mueble_1796612233338_s5os2.jpg"
+            }
+          ]
+        },
+        {
+          "nombre": "Clóset Esquinero Aprovechamiento Total Alder",
+          "descripcion": "Solución a la medida para habitaciones con esquinas difíciles, con repisas giratorias y cajones profundos.",
+          "variantes": [
+            {
+              "madera": "Roble blanco",
+              "tela": "",
+              "imagen": "https://raw.githubusercontent.com/Intracrow/kardex-web/main/img/mueble_1796612234721_58pmr.jpg"
+            },
+            {
+              "madera": "Nogal Oscuro",
+              "tela": "",
+              "imagen": "https://raw.githubusercontent.com/Intracrow/kardex-web/main/img/mueble_1796612236258_2o89a.jpg"
             }
           ]
         }
